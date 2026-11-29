@@ -21,6 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/oyatillo.webp">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fx.css">
   <script>
     (function () {
       var t = null;
@@ -88,6 +89,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
+        <canvas class="hero-canvas" id="heroCanvas"></canvas>
         <div class="grid-lines"></div>
         <div class="glow glow-a"></div>
         <div class="glow glow-b"></div>
@@ -96,9 +98,9 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="status-pill"><span class="pulse" aria-hidden="true"></span> Yangi loyihalar uchun ochiq · O'zbekiston</p>
-          <h1 class="hero-title">
+          <h1 class="hero-title" aria-label="Flutter bilan production darajadagi ilovalar quraman.">
             <span class="line">Flutter bilan</span>
-            <span class="line"><em class="serif">production</em> darajadagi</span>
+            <span class="line"><em class="serif rotator" id="rotator" data-words="production darajadagi|tez ishlaydigan|chiroyli va qulay|AI bilan ishlaydigan|barqaror">production darajadagi</em><span class="caret" aria-hidden="true"></span></span>
             <span class="line">ilovalar quraman.</span>
           </h1>
           <p class="lead">Men Oyatillo — mobil ilovalarni g'oyadan do'konga qadar olib boradigan Flutter muhandisi. Toza arxitektura, oldindan aytib bo'ladigan state boshqaruvi va 60fps interfeys — har bir loyihadagi standartim.</p>
@@ -547,6 +549,22 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Yuqoriga qaytish">
+    <svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">
+      <circle class="ring-bg" cx="24" cy="24" r="21"/>
+      <circle class="ring" id="toTopRing" cx="24" cy="24" r="21"/>
+      <path d="M24 31V17M18 23l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <a class="tg-float" id="tgFloat" href="https://t.me/Oyatillo_4349" target="_blank" rel="noopener" aria-label="Telegram'da yozish">
+    <span class="tg-bubble" id="tgBubble">Loyihangiz bormi? Yozing 👋</span>
+    <span class="tg-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M21.5 4.3 18.6 19c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.5.4-.9.4l.3-4.4 8.1-7.3c.4-.3-.1-.5-.5-.2L7.5 12.6 3.2 11.3c-1-.3-1-1 .2-1.4l16.4-6.3c.8-.3 1.5.2 1.2 1.2z" fill="currentColor"/></svg></span>
+  </a>
+
   <script src="script.js"></script>
+  <script src="fx.js"></script>
 </body>
 </html>

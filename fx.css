@@ -1,0 +1,191 @@
+/* ==========================================================
+   FX layer (paired with fx.js) — attention-grabbing motion
+   ========================================================== */
+
+/* hero canvas */
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* rotating headline + caret */
+.rotator { white-space: nowrap; }
+.caret {
+  display: inline-block; width: 3px; height: .85em; margin-left: 6px; vertical-align: -.05em;
+  background: var(--brand); border-radius: 2px; animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* hero code types itself */
+.typing-code .ln {
+  display: inline-block; white-space: pre; clip-path: inset(0 100% 0 0);
+  animation: typeLine .45s steps(28) var(--d) forwards;
+}
+@keyframes typeLine { to { clip-path: inset(0 0 0 0); } }
+
+/* gradient sweep on accent words */
+.hero-title .serif, .section-head h2 .serif, .contact h2 .serif {
+  background: linear-gradient(90deg, var(--brand), var(--accent), var(--brand));
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: sheen 6s linear infinite;
+  padding-right: .04em;
+}
+@keyframes sheen { to { background-position: -200% 0; } }
+
+/* word-by-word heading reveal */
+.split .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .1em; margin-bottom: -.1em; }
+.split .wi { display: inline-block; transform: translateY(110%); transition: transform .9s var(--ease); }
+.split.in .wi { transform: none; }
+
+/* spotlight that follows the cursor on cards */
+.spot { position: relative; }
+.spot::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), color-mix(in srgb, var(--brand) 13%, transparent), transparent 60%);
+  opacity: 0; transition: opacity .35s;
+}
+.spot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 1px; z-index: 2;
+  background: radial-gradient(260px circle at var(--mx, -999px) var(--my, -999px), var(--brand), transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .35s;
+}
+.spot:hover::before, .spot:hover::after { opacity: 1; }
+.spot > * { position: relative; z-index: 1; }
+.contact.spot > .contact-bg { position: absolute; z-index: 0; }
+.work-card.spot, .stack-card.spot { transition: transform .25s var(--ease), border-color .3s, box-shadow .4s var(--ease), opacity .8s var(--ease); }
+.work-card .card-link { position: absolute; z-index: 3; }
+
+/* magnetic elements ease back */
+.btn, .card-link, .tg-icon { transition: transform .3s var(--ease), background .25s, border-color .25s, box-shadow .25s; }
+
+/* click ripple */
+.btn, .filter, .tab { position: relative; overflow: hidden; }
+.ripple {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  background: currentColor; opacity: .25; transform: scale(0); animation: ripple .65s var(--ease) forwards;
+}
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* pulsing ring on primary CTA */
+.btn-primary { overflow: visible; }
+.btn-primary .ripple { display: none; }
+.btn-primary::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  animation: ctaPulse 2.6s ease-out infinite;
+}
+@keyframes ctaPulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand) 50%, transparent); }
+  70%, 100% { box-shadow: 0 0 0 14px transparent; }
+}
+
+/* cursor glow */
+.cursor-glow {
+  position: fixed; left: -200px; top: -200px; width: 400px; height: 400px; border-radius: 50%;
+  pointer-events: none; z-index: 1; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(circle, var(--glow-a), transparent 65%);
+}
+.cursor-glow.on { opacity: 1; }
+
+/* principles slide in one by one */
+.principles li { opacity: 0; transform: translateX(-18px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.principles.in li { opacity: 1; transform: none; }
+.principles.in li:nth-child(2) { transition-delay: .1s; }
+.principles.in li:nth-child(3) { transition-delay: .2s; }
+.principles.in li:nth-child(4) { transition-delay: .3s; }
+.principles.in li:nth-child(5) { transition-delay: .4s; }
+.principles li h3 { transition: color .2s; }
+.principles li:hover h3 { color: var(--brand); }
+.principles li:hover .p-num { color: var(--accent); }
+
+/* process: line draws across the steps */
+.process { position: relative; }
+.process::after {
+  content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%;
+  background: linear-gradient(90deg, var(--brand), var(--accent)); transform: scaleX(0); transform-origin: left;
+  transition: transform 1.6s var(--ease) .2s;
+}
+.process.in::after { transform: scaleX(1); }
+.step::before { transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease), width .3s var(--ease); }
+.process.in .step::before { transform: scaleX(1); }
+.process.in .step:nth-child(2)::before { transition-delay: .4s, 0s; }
+.process.in .step:nth-child(3)::before { transition-delay: .8s, 0s; }
+.process.in .step:nth-child(4)::before { transition-delay: 1.2s, 0s; }
+.step:hover::before { width: 56px; }
+
+/* stack icons wiggle on hover */
+.stack-card:hover .stack-ico { animation: wiggle .6s var(--ease); }
+@keyframes wiggle { 30% { transform: rotate(-12deg) scale(1.12); } 60% { transform: rotate(8deg) scale(1.05); } }
+.stack-card .chips li { transition: transform .25s var(--ease), border-color .25s, color .25s; }
+.stack-card .chips li:hover { transform: translateY(-2px); border-color: var(--brand); color: var(--text); }
+
+/* back-to-top with scroll-progress ring */
+.to-top {
+  position: fixed; left: 24px; bottom: 24px; z-index: 70; width: 48px; height: 48px; padding: 0;
+  border: 0; border-radius: 50%; background: var(--surface); color: var(--text);
+  box-shadow: var(--shadow); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none;
+  transition: opacity .3s, transform .3s var(--ease), color .2s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { color: var(--brand); }
+.to-top svg { width: 100%; height: 100%; }
+.ring-bg { fill: none; stroke: var(--line-2); stroke-width: 2.5; }
+.ring { fill: none; stroke: var(--brand); stroke-width: 2.5; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 24px 24px; }
+
+/* floating Telegram button + greeting bubble */
+.tg-float {
+  position: fixed; right: 24px; bottom: 24px; z-index: 70; display: flex; align-items: center; gap: 12px;
+  opacity: 0; transform: translateY(20px) scale(.8); pointer-events: none;
+  transition: opacity .4s, transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+.tg-float.show { opacity: 1; transform: none; pointer-events: auto; }
+.tg-icon {
+  position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: linear-gradient(135deg, #2aabee, #229ed9); color: #fff;
+  box-shadow: 0 12px 30px -8px rgba(34, 158, 217, .7);
+}
+.tg-icon::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2aabee;
+  animation: tgRing 2.4s ease-out infinite;
+}
+@keyframes tgRing { from { transform: scale(1); opacity: .8; } to { transform: scale(1.6); opacity: 0; } }
+.tg-float:hover .tg-icon svg { animation: wiggle .6s var(--ease); }
+.tg-bubble {
+  padding: 10px 14px; border-radius: 14px 14px 4px 14px; font-size: 14px; font-weight: 500; white-space: nowrap;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line-2); box-shadow: var(--shadow);
+  opacity: 0; transform: translateX(12px) scale(.9); transform-origin: right bottom; pointer-events: none;
+  transition: opacity .35s, transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.tg-bubble.show, .tg-float:hover .tg-bubble { opacity: 1; transform: none; }
+
+/* rotating gradient border around the portrait */
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.portrait::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; z-index: 4; pointer-events: none; padding: 2px;
+  background: conic-gradient(from var(--ang), transparent 0 65%, var(--brand), var(--accent), transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin 5s linear infinite;
+}
+@keyframes spin { to { --ang: 360deg; } }
+
+/* keep page content above the cursor glow */
+main, .site-footer { position: relative; z-index: 2; }
+.site-header { z-index: 50; }
+
+@media (max-width: 640px) {
+  .to-top { left: 16px; bottom: 16px; width: 44px; height: 44px; }
+  .tg-float { right: 16px; bottom: 16px; }
+  .tg-icon { width: 52px; height: 52px; }
+  .tg-bubble { font-size: 13px; }
+  .rotator { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .principles li { opacity: 1; transform: none; }
+  .split .wi { transform: none; }
+  .process::after, .step::before { transform: none; }
+  .hero-canvas, .cursor-glow { display: none; }
+}
+
+/* scrambled kicker label keeps muted colour */
+.kicker .kt { color: inherit; }
