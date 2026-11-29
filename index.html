@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="fx.css">
   <link rel="stylesheet" href="fx2.css">
   <link rel="stylesheet" href="fx3.css">
+  <link rel="stylesheet" href="lamp.css">
   <script>
     (function () {
       var t = null;
@@ -105,6 +106,30 @@
         <div class="grid-lines"></div>
         <div class="glow glow-a"></div>
         <div class="glow glow-b"></div>
+      </div>
+
+      <div class="lamp" id="lamp">
+        <div class="lamp-swing" id="lampSwing">
+          <span class="lamp-wire" aria-hidden="true"></span>
+          <svg class="lamp-shade" viewBox="0 0 120 74" width="120" height="74" aria-hidden="true">
+            <defs>
+              <linearGradient id="shadeG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" class="shade-top"/>
+                <stop offset="1" class="shade-bot"/>
+              </linearGradient>
+            </defs>
+            <rect x="52" y="0" width="16" height="12" rx="3" class="lamp-cap"/>
+            <path d="M60 10C30 10 10 34 6 60h108C110 34 90 10 60 10z" fill="url(#shadeG)" class="shade-body"/>
+            <path d="M6 60h108" class="shade-rim"/>
+            <ellipse cx="60" cy="62" rx="15" ry="11" class="lamp-bulb"/>
+          </svg>
+          <span class="lamp-beam" aria-hidden="true"></span>
+          <button class="lamp-pull" id="lampPull" type="button" aria-label="Chiroq ipini tortish: kunduzgi va tungi rejimni almashtirish" data-cursor="Torting ↓">
+            <span class="pull-cord"></span>
+            <span class="pull-knob"></span>
+            <span class="pull-hint" id="pullHint">Torting 👇</span>
+          </button>
+        </div>
       </div>
 
       <div class="wrap hero-grid">
@@ -635,5 +660,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <script src="fx3.js" defer></script>
+  <script src="lamp.js" defer></script>
 </body>
 </html>

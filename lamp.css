@@ -1,0 +1,96 @@
+/* ==========================================================
+   Hanging lamp — pull the cord to switch day / night mode
+   Light theme = lamp ON, dark theme = lamp OFF.
+   ========================================================== */
+
+.lamp {
+  position: absolute; top: 0; left: 54%; z-index: 5;
+  width: 120px; margin-left: -60px; pointer-events: none;
+}
+.lamp-swing {
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  transform-origin: 50% 0; animation: lampIdle 6s ease-in-out infinite;
+}
+.lamp-swing.swing { animation: lampSwing 1.6s cubic-bezier(.3, .6, .3, 1); }
+@keyframes lampIdle { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes lampSwing {
+  0% { transform: rotate(0); }
+  15% { transform: rotate(9deg); }
+  35% { transform: rotate(-6deg); }
+  55% { transform: rotate(3.5deg); }
+  75% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(0); }
+}
+
+.lamp-wire { width: 2px; height: clamp(40px, 7vw, 90px); background: var(--text-3); opacity: .7; }
+.lamp-shade { display: block; margin-top: -2px; overflow: visible; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .25)); }
+.lamp-cap { fill: var(--text-3); }
+.shade-top { stop-color: #2a3140; }
+.shade-bot { stop-color: #161b25; }
+.shade-rim { stroke: #3a4354; stroke-width: 3; stroke-linecap: round; }
+.lamp-bulb { fill: #3b4252; transition: fill .4s, filter .4s; }
+
+/* the light cone */
+.lamp-beam {
+  position: absolute; top: calc(clamp(40px, 7vw, 90px) + 62px); left: 50%;
+  width: 560px; height: 520px; margin-left: -280px; pointer-events: none;
+  background: radial-gradient(ellipse 50% 85% at 50% 0%, rgba(255, 214, 120, .55), rgba(255, 214, 120, .12) 55%, transparent 75%);
+  clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+  opacity: 0; transform-origin: 50% 0; transform: scaleY(.7);
+  transition: opacity .5s ease, transform .6s var(--ease);
+  mix-blend-mode: multiply;
+}
+
+/* pull cord */
+.lamp-pull {
+  --pull: 0px;
+  position: absolute; top: calc(clamp(40px, 7vw, 90px) + 56px); left: calc(50% + 34px);
+  width: 36px; height: 120px; margin-left: -18px; padding: 0; border: 0; background: transparent;
+  display: flex; flex-direction: column; align-items: center; pointer-events: auto;
+  touch-action: none; cursor: grab; -webkit-tap-highlight-color: transparent;
+}
+.lamp-pull:active { cursor: grabbing; }
+.pull-cord {
+  width: 1.5px; height: calc(64px + var(--pull)); background: var(--text-3);
+  transition: height .55s cubic-bezier(.34, 1.8, .5, 1);
+}
+.pull-knob {
+  width: 14px; height: 20px; margin-top: -1px; border-radius: 7px 7px 9px 9px;
+  background: linear-gradient(180deg, #d6b25e, #a8822f); box-shadow: 0 4px 10px rgba(0, 0, 0, .3), inset 0 1px 0 rgba(255, 255, 255, .5);
+  transition: transform .25s var(--ease);
+}
+.lamp-pull:hover .pull-knob, .lamp-pull:focus-visible .pull-knob { transform: scale(1.18); }
+.lamp-pull.dragging .pull-cord { transition: none; }
+.lamp-pull:focus-visible { outline: none; }
+.lamp-pull:focus-visible .pull-knob { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--brand); }
+
+.pull-hint {
+  position: absolute; left: 50%; margin-left: -40px; width: 80px; text-align: center; top: calc(96px + var(--pull)); white-space: nowrap;
+  font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line-2); box-shadow: var(--shadow);
+  animation: hintBob 1.6s ease-in-out infinite; transition: opacity .4s;
+}
+.pull-hint.gone { opacity: 0; pointer-events: none; }
+@keyframes hintBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+
+/* ---------- lamp ON (light theme) ---------- */
+:root[data-theme="light"] .lamp-bulb { fill: #ffe08a; filter: drop-shadow(0 0 10px #ffd166) drop-shadow(0 0 26px rgba(255, 196, 80, .9)); }
+:root[data-theme="light"] .lamp-beam { opacity: 1; transform: scaleY(1); }
+:root[data-theme="light"] .shade-top { stop-color: #1f2633; }
+:root[data-theme="light"] .shade-bot { stop-color: #0f141c; }
+
+/* ---------- lamp OFF (dark theme): bulb just a faint ember ---------- */
+:root[data-theme="dark"] .lamp-beam { mix-blend-mode: screen; }
+
+/* responsive: hang it over the portrait corner on smaller screens */
+@media (max-width: 1080px) {
+  .lamp { left: 50%; }
+}
+@media (max-width: 900px) {
+  .lamp { left: auto; right: 14px; margin-left: 0; transform: scale(.72); transform-origin: top right; }
+  .lamp-beam { width: 360px; margin-left: -180px; height: 380px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-swing, .lamp-swing.swing, .pull-hint { animation: none; }
+}
