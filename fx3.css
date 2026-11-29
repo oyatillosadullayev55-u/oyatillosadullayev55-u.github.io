@@ -1,0 +1,120 @@
+/* ==========================================================
+   FX layer 3 (paired with fx3.js) — scroll-driven, GSAP/Lenis
+   ========================================================== */
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- manifesto ---------- */
+.manifesto { position: relative; padding: clamp(96px, 14vw, 180px) 0 clamp(72px, 10vw, 128px); }
+.manifesto-text {
+  font-size: clamp(28px, 4.4vw, 58px); line-height: 1.15; font-weight: 500; letter-spacing: -.035em;
+  max-width: 1040px;
+}
+.manifesto-text .serif { color: var(--brand); }
+.manifesto-text .mw { color: var(--text); }
+.manifesto-text .serif.mw { color: var(--brand); }
+.no-gsap .manifesto-text .mw { opacity: 1; }
+.manifesto-meta {
+  margin-top: clamp(48px, 7vw, 80px); display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--line);
+}
+.manifesto-meta div { padding: 26px 24px 0 0; }
+.manifesto-meta div + div { padding-left: 24px; border-left: 1px solid var(--line); }
+.manifesto-meta b { display: block; font-size: clamp(34px, 4.4vw, 56px); font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.manifesto-meta span { display: block; margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; }
+
+/* ---------- horizontal process ---------- */
+.hscroll { position: relative; background: var(--bg-alt); border-block: 1px solid var(--line); overflow: hidden; }
+.h-pin { padding: clamp(72px, 9vw, 112px) 0; }
+.h-head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 12px 24px; margin-bottom: clamp(32px, 5vw, 56px); }
+.h-head .kicker { grid-column: 1 / -1; margin-bottom: 0; }
+.h-head h2 { font-size: clamp(32px, 4.6vw, 56px); letter-spacing: -.04em; }
+.h-head h2 .serif { color: var(--brand); }
+.h-progress { width: 200px; height: 2px; background: var(--line-2); border-radius: 2px; overflow: hidden; }
+.h-progress i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--brand), var(--accent)); transform: scaleX(0); transform-origin: left; }
+.h-track {
+  display: flex; gap: 20px; padding: 0 max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
+  width: max-content; will-change: transform;
+}
+.h-card {
+  position: relative; width: clamp(300px, 34vw, 440px); min-height: 360px; flex: none;
+  padding: 32px; border-radius: var(--radius-lg); background: var(--surface); border: 1px solid var(--line);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.h-card::after {
+  content: ""; position: absolute; right: -60px; bottom: -60px; width: 200px; height: 200px; border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-a), transparent 70%); pointer-events: none;
+}
+.h-num {
+  font-family: var(--font-mono); font-size: 72px; line-height: 1; font-weight: 500; letter-spacing: -.04em;
+  color: transparent; -webkit-text-stroke: 1px var(--line-2);
+  transition: -webkit-text-stroke-color .4s, color .4s;
+}
+.h-card.active .h-num { -webkit-text-stroke-color: var(--brand); }
+.h-card h3 { margin-top: auto; padding-top: 40px; font-size: 26px; }
+.h-card p { margin-top: 12px; color: var(--text-2); font-size: 15px; }
+.h-card ul { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+.h-card li { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--text-2); }
+
+/* no-GSAP / mobile fallback: native horizontal swipe */
+.no-gsap .h-track, .h-track.native {
+  width: auto; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none;
+  scroll-padding-inline: var(--gutter);
+}
+.no-gsap .h-card, .h-track.native .h-card { scroll-snap-align: start; }
+.h-track.native::-webkit-scrollbar { display: none; }
+
+/* ---------- footer giant + clock ---------- */
+.site-footer { padding-top: clamp(56px, 8vw, 96px); overflow: hidden; }
+.footer-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.footer-clock { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 13px; color: var(--text-3); }
+.footer-clock b { color: var(--text); font-weight: 500; margin-left: 6px; font-variant-numeric: tabular-nums; }
+.footer-mail { font-size: clamp(18px, 2.4vw, 26px); font-weight: 600; letter-spacing: -.02em; }
+.footer-mail span { display: inline-block; transition: transform .3s var(--ease); color: var(--brand); }
+.footer-mail:hover span { transform: translate(4px, -4px) rotate(45deg); }
+.footer-giant {
+  margin: clamp(24px, 4vw, 48px) 0 clamp(8px, 2vw, 24px); text-align: center; line-height: .8; user-select: none;
+  font-size: clamp(64px, 18.5vw, 290px); font-weight: 700; letter-spacing: -.06em; white-space: nowrap;
+}
+.footer-giant .gl {
+  display: inline-block;
+  background: linear-gradient(180deg, var(--text) 0%, color-mix(in srgb, var(--text) 10%, transparent) 95%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.site-footer .footer-inner { border-top: 1px solid var(--line); padding-top: 24px; }
+
+/* ---------- theme switch circle reveal ---------- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 9999; }
+::view-transition-old(root) { z-index: 1; }
+
+/* cross-page fade between index and privacy */
+@view-transition { navigation: auto; }
+
+/* hero scroll-out: portrait recedes via individual transform props */
+.portrait { scale: var(--ps, 1); rotate: var(--pr, 0deg); }
+/* GSAP drives these transforms — drop CSS transform transitions so scrub is crisp */
+.contact.reveal { transition: opacity .8s var(--ease); }
+.hero-copy, .hero-visual { will-change: transform; }
+
+/* nicer focus + selection */
+::selection { background: color-mix(in srgb, var(--brand) 85%, transparent); }
+
+@media (max-width: 900px) {
+  .manifesto-meta { grid-template-columns: repeat(2, 1fr); }
+  .manifesto-meta div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .manifesto-meta div:nth-child(n+3) { border-top: 1px solid var(--line); margin-top: 24px; }
+  .h-head { grid-template-columns: 1fr; }
+  .h-progress { display: none; }
+  .h-card { width: min(82vw, 380px); min-height: 320px; padding: 26px; }
+}
+@media (max-width: 640px) {
+  .footer-top { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-text .mw { opacity: 1; }
+}

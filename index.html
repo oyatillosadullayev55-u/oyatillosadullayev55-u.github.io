@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fx.css">
   <link rel="stylesheet" href="fx2.css">
+  <link rel="stylesheet" href="fx3.css">
   <script>
     (function () {
       var t = null;
@@ -73,6 +74,7 @@
       <nav class="nav" id="nav" aria-label="Asosiy navigatsiya">
         <a href="#work">Ishlar</a>
         <a href="#engineering">Yondashuv</a>
+        <a href="#process">Jarayon</a>
         <a href="#stack">Stek</a>
         <a href="#activity">Faollik</a>
         <a href="#contact">Aloqa</a>
@@ -169,6 +171,19 @@
         <span>Flutter</span><i>✦</i><span>Dart</span><i>✦</i><span>Riverpod</span><i>✦</i><span>BLoC</span><i>✦</i><span>Firebase</span><i>✦</i><span>Supabase</span><i>✦</i><span>Dio</span><i>✦</i><span>NestJS</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Claude AI</span><i>✦</i><span>Three.js</span><i>✦</i>
       </div>
     </div>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" id="manifesto" aria-label="Men haqimda qisqacha">
+      <div class="wrap">
+        <p class="manifesto-text" id="manifestoText">Men ilovani shunchaki yozmayman. Uni foydalanuvchi <em class="serif">sevadigan</em>, jamoa bemalol kengaytira oladigan va biznes <em class="serif">ishonadigan</em> mahsulotga aylantiraman — birinchi ekrandan do'kondagi relizgacha.</p>
+        <div class="manifesto-meta">
+          <div><b data-to="27">0</b><span>ochiq repozitoriy</span></div>
+          <div><b data-to="3">0</b><span>platforma</span></div>
+          <div><b data-to="60">0</b><span>fps maqsad</span></div>
+          <div><b data-to="100" data-suffix="%">0</b><span>ishtiyoq</span></div>
+        </div>
+      </div>
+    </section>
 
     <!-- FLAGSHIP CASE STUDY -->
     <section class="section" id="work">
@@ -437,11 +452,42 @@
           </div>
         </div>
 
-        <div class="process reveal">
-          <div class="step"><span>01</span><h3>Tahlil</h3><p>Talablar, foydalanuvchi oqimlari, API kontrakti.</p></div>
-          <div class="step"><span>02</span><h3>Dizayn → UI</h3><p>Figma'dan piksel-aniq, responsiv, design token'lar bilan.</p></div>
-          <div class="step"><span>03</span><h3>Qurish</h3><p>Feature-first struktura, kod review, testlar.</p></div>
-          <div class="step"><span>04</span><h3>Reliz</h3><p>Play Market / App Store, monitoring va yangilanishlar.</p></div>
+      </div>
+    </section>
+
+    <!-- PROCESS (pinned horizontal scroll on desktop) -->
+    <section class="hscroll" id="process">
+      <div class="h-pin">
+        <div class="wrap h-head">
+          <p class="kicker"><span>04</span> Ish jarayoni</p>
+          <h2>G'oyadan <em class="serif">do'kon</em>gacha.</h2>
+          <div class="h-progress" aria-hidden="true"><i id="hProgress"></i></div>
+        </div>
+        <div class="h-track" id="hTrack">
+          <article class="h-card">
+            <span class="h-num">01</span>
+            <h3>Tahlil</h3>
+            <p>Talablar, foydalanuvchi oqimlari va API kontrakti. Nima qurayotganimizni va nima uchun qurayotganimizni aniq bilamiz.</p>
+            <ul><li>User flow</li><li>API spec</li><li>Baholash</li></ul>
+          </article>
+          <article class="h-card">
+            <span class="h-num">02</span>
+            <h3>Dizayn → UI</h3>
+            <p>Figma'dan piksel-aniq interfeys: design token'lar, Material 3, yorug' va qorong'i mavzu, har xil ekranlarga moslashuv.</p>
+            <ul><li>Design system</li><li>Responsiv</li><li>Animatsiya</li></ul>
+          </article>
+          <article class="h-card">
+            <span class="h-num">03</span>
+            <h3>Qurish</h3>
+            <p>Feature-first struktura, Clean Architecture va testlar. Har bir o'zgarish kod review va avtomatik tekshiruvdan o'tadi.</p>
+            <ul><li>Clean Arch</li><li>Testlar</li><li>CI</li></ul>
+          </article>
+          <article class="h-card">
+            <span class="h-num">04</span>
+            <h3>Reliz</h3>
+            <p>Play Market va App Store'ga chiqarish, xatoliklar monitoringi va foydalanuvchi fikriga qarab muntazam yangilanishlar.</p>
+            <ul><li>Store</li><li>Monitoring</li><li>Iteratsiya</li></ul>
+          </article>
         </div>
       </div>
     </section>
@@ -450,7 +496,7 @@
     <section class="section" id="stack">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker"><span>04</span> Texnologiyalar</p>
+          <p class="kicker"><span>05</span> Texnologiyalar</p>
           <h2>Ish <em class="serif">asboblari</em>m.</h2>
         </header>
 
@@ -494,7 +540,7 @@
       <div class="wrap">
         <header class="section-head section-head-row reveal">
           <div>
-            <p class="kicker"><span>05</span> GitHub faolligi</p>
+            <p class="kicker"><span>06</span> GitHub faolligi</p>
             <h2>Hozir nima ustida <em class="serif">ishlayapman</em>.</h2>
           </div>
           <p class="live-note"><span class="pulse" aria-hidden="true"></span> GitHub API'dan jonli</p>
@@ -518,7 +564,7 @@
       <div class="wrap">
         <div class="contact reveal">
           <div class="contact-bg" aria-hidden="true"></div>
-          <p class="kicker"><span>06</span> Aloqa</p>
+          <p class="kicker"><span>07</span> Aloqa</p>
           <h2>Keyingi ilovangizni <em class="serif">birga</em> quramiz.</h2>
           <p class="contact-sub">Loyiha, to'liq stavka yoki freelance hamkorlik — Telegram'da tez javob beraman.</p>
           <div class="contact-actions">
@@ -537,6 +583,14 @@
   </main>
 
   <footer class="site-footer">
+    <div class="wrap footer-top">
+      <div class="footer-clock">
+        <span class="pulse" aria-hidden="true"></span>
+        <span>O'zbekiston vaqti <b id="localTime">--:--</b></span>
+      </div>
+      <a class="footer-mail" href="https://t.me/Oyatillo_4349" target="_blank" rel="noopener">Salom deb yozing <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="footer-giant" aria-hidden="true"><span id="footerGiant">OYATILLO</span></div>
     <div class="wrap footer-inner">
       <p>© <span id="year">2026</span> Oyatillo Sa'dullayev · Flutter Engineer</p>
       <nav aria-label="Footer navigatsiya">
@@ -577,5 +631,9 @@
   <script src="script.js"></script>
   <script src="fx.js"></script>
   <script src="fx2.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+  <script src="fx3.js" defer></script>
 </body>
 </html>

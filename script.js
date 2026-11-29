@@ -290,6 +290,7 @@
       { label: 'Flagship: AI National Certificate', hint: 'bo\'lim', href: '#work' },
       { label: 'Tanlangan ishlar', hint: 'bo\'lim', href: '#workGrid' },
       { label: 'Muhandislik yondashuvi', hint: 'bo\'lim', href: '#engineering' },
+      { label: 'Ish jarayoni', hint: 'bo\'lim', href: '#process' },
       { label: 'Texnologiyalar steki', hint: 'bo\'lim', href: '#stack' },
       { label: 'GitHub faolligi', hint: 'bo\'lim', href: '#activity' },
       { label: 'Aloqa', hint: 'bo\'lim', href: '#contact' },
