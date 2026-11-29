@@ -1,102 +1,151 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="uz" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Oyatillo Sa'dullayev — Flutter dasturchi</title>
-  <meta name="description" content="Oyatillo Sa'dullayev — Flutter va Dart bilan mobil ilovalar yaratuvchi dasturchi. Ilovalar, o'yinlar va Telegram botlari portfolio'si.">
-  <meta name="theme-color" content="#070a10">
-  <meta property="og:type" content="website">
+  <title>Oyatillo Sa'dullayev — Flutter Engineer</title>
+  <meta name="description" content="Oyatillo Sa'dullayev — Flutter Engineer. Clean Architecture, Riverpod, Firebase/Supabase va AI integratsiyasi bilan production darajadagi mobil ilovalar.">
+  <meta name="author" content="Oyatillo Sa'dullayev">
+  <meta name="theme-color" content="#07090d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)">
+  <meta property="og:type" content="profile">
   <meta property="og:url" content="https://oyatillosadullayev55-u.github.io/">
-  <meta property="og:title" content="Oyatillo Sa'dullayev — Flutter dasturchi">
-  <meta property="og:description" content="Flutter va Dart bilan mobil ilovalar, o'yinlar va API'ga ulangan mahsulotlar.">
+  <meta property="og:title" content="Oyatillo Sa'dullayev — Flutter Engineer">
+  <meta property="og:description" content="Production darajadagi Flutter ilovalar: arxitektura, ishlash tezligi va AI integratsiyasi.">
+  <meta property="og:image" content="https://oyatillosadullayev55-u.github.io/assets/oyatillo.webp">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://oyatillosadullayev55-u.github.io/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2334d5f2'/%3E%3Cstop offset='1' stop-color='%236d7cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23070a10' text-anchor='middle'%3EOS%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307090d'/%3E%3Cpath d='M36 12 16 32l6 6 26-26z' fill='%2354c5f8'/%3E%3Cpath d='M36 30 25 41l11 11h12L37 41l11-11z' fill='%2301579b'/%3E%3Cpath d='m25 41 6 6 5-5-6-6z' fill='%2329b6f6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/oyatillo.webp">
   <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Oyatillo Sa'dullayev",
+    "jobTitle": "Flutter Engineer",
+    "url": "https://oyatillosadullayev55-u.github.io/",
+    "image": "https://oyatillosadullayev55-u.github.io/assets/oyatillo.webp",
+    "address": { "@type": "PostalAddress", "addressCountry": "UZ" },
+    "knowsAbout": ["Flutter", "Dart", "Riverpod", "Firebase", "Supabase", "REST API", "Python", "FastAPI", "NestJS"],
+    "sameAs": ["https://github.com/oyatillosadullayev55-u", "https://t.me/Oyatillo_4349"]
+  }
+  </script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Asosiy qismga o'tish</a>
+  <div class="grain" aria-hidden="true"></div>
 
   <header class="site-header" id="siteHeader">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Bosh sahifa">
         <span class="brand-mark" aria-hidden="true">OS</span>
         <span class="brand-text">
-          <strong>Oyatillo</strong>
-          <span>Flutter dasturchi</span>
+          <strong>Oyatillo Sa'dullayev</strong>
+          <span>Flutter Engineer</span>
         </span>
       </a>
 
       <nav class="nav" id="nav" aria-label="Asosiy navigatsiya">
-        <a href="#projects">Loyihalar</a>
-        <a href="#about">Men haqimda</a>
+        <a href="#work">Ishlar</a>
+        <a href="#engineering">Yondashuv</a>
+        <a href="#stack">Stek</a>
+        <a href="#activity">Faollik</a>
         <a href="#contact">Aloqa</a>
-        <a class="nav-cta" href="https://t.me/Oyatillo_4349" target="_blank" rel="noopener">Telegram</a>
       </nav>
 
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menyuni ochish">
-        <span></span><span></span>
-      </button>
+      <div class="header-tools">
+        <button class="icon-btn kbd-btn" id="paletteBtn" type="button" aria-label="Buyruqlar paneli (Ctrl+K)">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <kbd>Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Mavzuni almashtirish">
+          <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+        </button>
+        <a class="btn btn-sm btn-primary header-cta" href="https://t.me/Oyatillo_4349" target="_blank" rel="noopener">Bog'lanish</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menyuni ochish">
+          <span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
   <main id="main">
+    <!-- HERO -->
     <section class="hero">
-      <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
-      <div class="hero-glow hero-glow-c" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true">
+        <div class="grid-lines"></div>
+        <div class="glow glow-a"></div>
+        <div class="glow glow-b"></div>
+      </div>
 
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> Ishga ochiq · O'zbekiston</p>
-          <h1>Oyatillo<br><span class="grad-text">Sa'dullayev</span></h1>
-          <p class="lead">Flutter va Dart bilan mobil ilovalar yarataman — o'yinlardan tortib API'ga ulangan mahsulotlargacha. Ideyani tez prototipga, prototipni ishlaydigan ilovaga aylantiraman.</p>
+          <p class="status-pill"><span class="pulse" aria-hidden="true"></span> Yangi loyihalar uchun ochiq · O'zbekiston</p>
+          <h1 class="hero-title">
+            <span class="line">Flutter bilan</span>
+            <span class="line"><em class="serif">production</em> darajadagi</span>
+            <span class="line">ilovalar quraman.</span>
+          </h1>
+          <p class="lead">Men Oyatillo — mobil ilovalarni g'oyadan do'konga qadar olib boradigan Flutter muhandisi. Toza arxitektura, oldindan aytib bo'ladigan state boshqaruvi va 60fps interfeys — har bir loyihadagi standartim.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
-              Loyihalarni ko'rish
+            <a class="btn btn-primary" href="#work">
+              Ishlarimni ko'rish
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
-            <a class="btn btn-ghost" href="https://t.me/Oyatillo_4349" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21.5 4.3 18.6 19c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.5.4-.9.4l.3-4.4 8.1-7.3c.4-.3-.1-.5-.5-.2L7.5 12.6 3.2 11.3c-1-.3-1-1 .2-1.4l16.4-6.3c.8-.3 1.5.2 1.2 1.2z" fill="currentColor"/></svg>
-              Telegram'da yozish
+            <a class="btn btn-ghost" href="https://github.com/oyatillosadullayev55-u" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+              GitHub
             </a>
           </div>
 
-          <dl class="stats">
-            <div>
-              <dt>22</dt>
-              <dd>ochiq loyiha</dd>
-            </div>
-            <div>
-              <dt>Flutter · Dart</dt>
-              <dd>asosiy stek</dd>
-            </div>
-            <div>
-              <dt>Python</dt>
-              <dd>botlar va backend</dd>
-            </div>
+          <dl class="hero-metrics" id="heroMetrics">
+            <div><dt><span data-count="27" id="repoCount">27</span>+</dt><dd>ochiq repozitoriy</dd></div>
+            <div><dt>3</dt><dd>platforma: Android, iOS, Web</dd></div>
+            <div><dt>Full&#8209;stack</dt><dd>Flutter · NestJS · FastAPI</dd></div>
           </dl>
         </div>
 
         <div class="hero-visual">
-          <div class="avatar-card">
-            <span class="orbit-ring" aria-hidden="true"></span>
-            <div class="avatar-frame">
-              <div class="avatar-mono" role="img" aria-label="Oyatillo Sa'dullayev — Flutter dasturchi">
-                <b>OS</b>
-                <small>FLUTTER &amp; DART</small>
-              </div>
-            </div>
-            <span class="float-tag tag-a">Flutter</span>
-            <span class="float-tag tag-b">Dart</span>
-            <span class="float-tag tag-c">Firebase</span>
-            <span class="status-badge"><span class="pulse" aria-hidden="true"></span> Ishga ochiq</span>
+          <figure class="portrait tilt" id="portrait">
+            <img src="assets/oyatillo.webp" width="720" height="1280" alt="Oyatillo Sa'dullayev portreti" fetchpriority="high">
+            <figcaption class="portrait-cap">
+              <span class="pulse" aria-hidden="true"></span>
+              <span><strong>Oyatillo Sa'dullayev</strong><small>Flutter Engineer</small></span>
+            </figcaption>
+          </figure>
+
+          <div class="code-card" aria-hidden="true">
+            <div class="code-top"><i></i><i></i><i></i><span>rates_provider.dart</span></div>
+<pre><code><span class="k">@riverpod</span>
+<span class="k">class</span> <span class="t">Rates</span> <span class="k">extends</span> <span class="t">_$Rates</span> {
+  <span class="c">// kesh → tarmoq → xatolik</span>
+  <span class="k">@override</span>
+  <span class="t">Future</span>&lt;<span class="t">List</span>&lt;<span class="t">Rate</span>&gt;&gt; <span class="f">build</span>() =&gt;
+      ref.<span class="f">watch</span>(repoProvider)
+         .<span class="f">fetch</span>(<span class="t">Cache</span>.<span class="f">firstThenNetwork</span>);
+}</code></pre>
+          </div>
+
+          <div class="perf-chip" aria-hidden="true">
+            <span class="perf-dot"></span>
+            <span><b>60</b> fps</span>
+            <svg viewBox="0 0 80 20" width="80" height="20"><path d="M0 14 L10 12 L20 13 L30 8 L40 10 L50 6 L60 7 L70 4 L80 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </div>
         </div>
       </div>
@@ -104,241 +153,372 @@
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Flutter</span><i></i><span>Dart</span><i></i><span>Firebase</span><i></i><span>Supabase</span><i></i><span>REST API</span><i></i><span>Python</span><i></i><span>aiogram</span><i></i><span>FastAPI</span><i></i><span>Git</span><i></i>
-        <span>Flutter</span><i></i><span>Dart</span><i></i><span>Firebase</span><i></i><span>Supabase</span><i></i><span>REST API</span><i></i><span>Python</span><i></i><span>aiogram</span><i></i><span>FastAPI</span><i></i><span>Git</span><i></i>
+        <span>Flutter</span><i>✦</i><span>Dart</span><i>✦</i><span>Riverpod</span><i>✦</i><span>BLoC</span><i>✦</i><span>Firebase</span><i>✦</i><span>Supabase</span><i>✦</i><span>Dio</span><i>✦</i><span>NestJS</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Claude AI</span><i>✦</i><span>Three.js</span><i>✦</i>
+        <span>Flutter</span><i>✦</i><span>Dart</span><i>✦</i><span>Riverpod</span><i>✦</i><span>BLoC</span><i>✦</i><span>Firebase</span><i>✦</i><span>Supabase</span><i>✦</i><span>Dio</span><i>✦</i><span>NestJS</span><i>✦</i><span>FastAPI</span><i>✦</i><span>Claude AI</span><i>✦</i><span>Three.js</span><i>✦</i>
       </div>
     </div>
 
-    <section class="section" id="projects">
+    <!-- FLAGSHIP CASE STUDY -->
+    <section class="section" id="work">
       <div class="wrap">
         <header class="section-head reveal">
-          <p class="kicker"><span class="num">01</span> Portfolio</p>
-          <h2>Tanlangan loyihalar</h2>
-          <p class="section-sub">Har biri aniq bir muammoni hal qilish uchun yozilgan — o'yin, moliya, ta'lim va yetkazib berish.</p>
+          <p class="kicker"><span>01</span> Flagship loyiha</p>
+          <h2>Bitta mahsulot — <em class="serif">to'rtta</em> platforma.</h2>
         </header>
 
-        <div class="featured-grid">
-          <article class="project-card reveal">
-            <div class="thumb thumb-snake" aria-hidden="true">
-              <span class="thumb-chip">O'yin</span>
-              <div class="phone">
-                <div class="screen screen-snake">
-                  <div class="snake-hud"><span>SCORE</span><strong>1280</strong></div>
-                  <div class="snake-board">
-                    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-                      <path d="M14 74 H38 V46 H66 V64 H86" fill="none" stroke="rgba(52,213,242,0.18)" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-                      <path d="M14 74 H38 V46 H66 V64 H86" fill="none" stroke="#34d5f2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                      <circle cx="86" cy="64" r="5.5" fill="#a5f3fc"/>
-                      <circle cx="14" cy="74" r="4" fill="#0f766e"/>
-                    </svg>
-                    <span class="food-dot d1"></span>
-                    <span class="food-dot d2"></span>
-                    <span class="food-dot d3"></span>
-                  </div>
-                  <div class="snake-chips"><span>CLASSIC</span><span>5 MODES</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>Snake Neon Ultimate</h3>
-              <p>Neon uslubidagi ilon o'yini: 5 rejim, silliq harakat, skinlar do'koni, XP tizimi va statistikalar.</p>
-              <ul class="tags">
-                <li>Flutter</li><li>CustomPainter</li><li>O'yin</li>
-              </ul>
-              <a class="project-link" href="https://github.com/oyatillosadullayev55-u/ilon-o-yini" target="_blank" rel="noopener">GitHub'da ko'rish <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+        <article class="case reveal">
+          <div class="case-copy">
+            <span class="case-tag">AI · EdTech · Full-stack</span>
+            <h3>AI National Certificate</h3>
+            <p>Milliy sertifikat imtihoniga tayyorlanish platformasi. O'quvchi Flutter ilovasida test ishlaydi, sun'iy intellekt javoblarni tahlil qilib shaxsiy tavsiya beradi, adminlar esa React panel orqali kontentni boshqaradi.</p>
 
-          <article class="project-card reveal">
-            <div class="thumb thumb-valyuta" aria-hidden="true">
-              <span class="thumb-chip">Moliya</span>
-              <div class="phone">
-                <div class="screen screen-rate">
-                  <div class="rate-head"><span>Valyuta kursi</span><i class="live-dot"></i></div>
-                  <div class="rate-row"><b>USD</b><span>12 650</span><em class="up">+0.4%</em></div>
-                  <div class="rate-row"><b>EUR</b><span>13 720</span><em class="up">+0.2%</em></div>
-                  <div class="rate-row"><b>RUB</b><span>158.6</span><em class="down">-0.1%</em></div>
-                  <svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none">
-                    <path d="M0 30 L15 26 L30 28 L45 18 L60 21 L75 12 L90 16 L105 8 L120 10" fill="none" stroke="#34d5f2" stroke-width="2.5" stroke-linecap="round"/>
-                    <path d="M0 30 L15 26 L30 28 L45 18 L60 21 L75 12 L90 16 L105 8 L120 10 V40 H0 Z" fill="rgba(52,213,242,0.14)"/>
-                  </svg>
-                  <div class="rate-foot">CBU · CoinGecko</div>
-                </div>
-              </div>
-            </div>
-            <div class="project-body">
-              <h3>Valyuta Kursi</h3>
-              <p>Markaziy bank kurslari va CoinGecko kripto narxlari; ma'lumotlar oflayn foydalanish uchun keshlanadi.</p>
-              <ul class="tags">
-                <li>Flutter</li><li>REST API</li><li>Oflayn kesh</li>
-              </ul>
-              <a class="project-link" href="https://github.com/oyatillosadullayev55-u/valyuta-kursi" target="_blank" rel="noopener">GitHub'da ko'rish <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
+            <dl class="case-facts">
+              <div><dt>Muammo</dt><dd>Tayyorlanish materiallari tarqoq, natijaga qarab moslashadigan yo'riqnoma yo'q.</dd></div>
+              <div><dt>Yechim</dt><dd>AI servisi alohida mikroservisga ajratilgan: asosiy API barqaror qoladi, model esa mustaqil yangilanadi.</dd></div>
+              <div><dt>Mening rolim</dt><dd>Arxitektura, Flutter ilova, API kontraktlari va AI integratsiyasi.</dd></div>
+            </dl>
 
-          <article class="project-card reveal">
-            <div class="thumb thumb-food" aria-hidden="true">
-              <span class="thumb-chip">Yetkazib berish</span>
-              <div class="phone">
-                <div class="screen screen-food">
-                  <div class="food-head"><span>FoodGO</span><i class="cart-dot"></i></div>
-                  <div class="food-search">Qidirish</div>
-                  <div class="food-cards">
-                    <div class="food-tile f1"><span></span></div>
-                    <div class="food-tile f2"><span></span></div>
-                  </div>
-                  <div class="food-lines"><i></i><i></i><i></i></div>
-                  <div class="food-btn">Savat · 89 000</div>
-                </div>
-              </div>
+            <ul class="tags"><li>Flutter</li><li>NestJS</li><li>FastAPI</li><li>Claude AI</li><li>React</li><li>TypeScript</li></ul>
+            <a class="text-link" href="https://github.com/oyatillosadullayev55-u/ai-national-certificate" target="_blank" rel="noopener">Kodni ko'rish <span aria-hidden="true">↗</span></a>
+          </div>
+
+          <div class="arch" role="img" aria-label="Arxitektura: Flutter ilova va React admin NestJS API'ga ulanadi; NestJS FastAPI AI servisi orqali Claude AI bilan ishlaydi">
+            <div class="arch-row">
+              <div class="node node-client"><small>Mijoz</small><b>Flutter app</b><span>Android · iOS</span></div>
+              <div class="node node-client"><small>Admin</small><b>React panel</b><span>Kontent · statistika</span></div>
             </div>
-            <div class="project-body">
+            <div class="arch-link"><span>REST · JWT</span></div>
+            <div class="arch-row">
+              <div class="node node-core"><small>Asosiy API</small><b>NestJS</b><span>Auth · testlar · natijalar</span></div>
+            </div>
+            <div class="arch-link"><span>ichki HTTP</span></div>
+            <div class="arch-row">
+              <div class="node node-ai"><small>AI servis</small><b>FastAPI</b><span>Tahlil · tavsiyalar</span></div>
+              <div class="node node-ai"><small>LLM</small><b>Claude AI</b><span>Tushuntirish · baholash</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SELECTED WORK -->
+        <header class="section-head section-head-row reveal">
+          <div>
+            <p class="kicker"><span>02</span> Tanlangan ishlar</p>
+            <h2>Har biri — real muammoga <em class="serif">yechim</em>.</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Loyihalarni saralash">
+            <button class="filter is-active" type="button" role="tab" aria-selected="true" data-filter="all">Hammasi</button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="mobile">Mobil</button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="web">Web</button>
+            <button class="filter" type="button" role="tab" aria-selected="false" data-filter="backend">Backend</button>
+          </div>
+        </header>
+
+        <div class="work-grid" id="workGrid">
+          <article class="work-card reveal" data-cat="mobile">
+            <div class="work-visual v-food" aria-hidden="true">
+              <div class="phone"><div class="scr">
+                <div class="s-head"><b>FoodGO</b><i class="dot"></i></div>
+                <div class="s-search">Restoran yoki taom...</div>
+                <div class="s-tiles"><span class="t1"></span><span class="t2"></span></div>
+                <div class="s-lines"><i></i><i></i></div>
+                <div class="s-cta">Savat · 89 000 so'm</div>
+              </div></div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span>Yetkazib berish</span><span>2026</span></div>
               <h3>FoodGO</h3>
-              <p>Ovqat yetkazib berish ilovasi: restoranlar, menyu, savat, buyurtma va buyurtmalar tarixi.</p>
-              <ul class="tags">
-                <li>Flutter</li><li>Riverpod</li><li>Supabase</li>
-              </ul>
-              <a class="project-link" href="https://github.com/oyatillosadullayev55-u/FoodGO" target="_blank" rel="noopener">GitHub'da ko'rish <span aria-hidden="true">→</span></a>
+              <p>Restoranlar, menyu, savat va buyurtmalar tarixi. State — Riverpod, backend — Supabase (Auth va Postgres).</p>
+              <ul class="tags"><li>Riverpod</li><li>Supabase</li><li>Clean Arch</li></ul>
+              <a class="card-link" href="https://github.com/oyatillosadullayev55-u/FoodGO" target="_blank" rel="noopener" aria-label="FoodGO — GitHub">↗</a>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <div class="thumb thumb-edu" aria-hidden="true">
-              <span class="thumb-chip">Ta'lim</span>
-              <div class="phone">
-                <div class="screen screen-edu">
-                  <div class="edu-head"><span>EduCenter</span><i class="avatar-dot"></i></div>
-                  <div class="edu-stats">
-                    <div><b>128</b><span>o'quvchi</span></div>
-                    <div><b>12</b><span>guruh</span></div>
-                  </div>
-                  <div class="edu-list">
-                    <div><i></i><span></span><em></em></div>
-                    <div><i></i><span></span><em></em></div>
-                    <div><i></i><span></span><em></em></div>
-                  </div>
-                  <div class="edu-btn">Davomat</div>
-                </div>
+          <article class="work-card reveal" data-cat="mobile web">
+            <div class="work-visual v-rate" aria-hidden="true">
+              <div class="phone"><div class="scr">
+                <div class="s-head"><b>Valyuta kursi</b><i class="dot live"></i></div>
+                <div class="r-row"><b>USD</b><span>12 650</span><em class="up">+0.4%</em></div>
+                <div class="r-row"><b>EUR</b><span>13 720</span><em class="up">+0.2%</em></div>
+                <div class="r-row"><b>BTC</b><span>$91.2k</span><em class="down">−1.1%</em></div>
+                <svg class="spark" viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M0 30 L15 26 L30 28 L45 18 L60 21 L75 12 L90 16 L105 8 L120 10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M0 30 L15 26 L30 28 L45 18 L60 21 L75 12 L90 16 L105 8 L120 10 V40 H0 Z" fill="currentColor" opacity=".14"/></svg>
+              </div></div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span>Moliya</span><span>2026</span></div>
+              <h3>Valyuta Kursi</h3>
+              <p>Markaziy bank kurslari, konvertor, hamyon va CoinGecko kripto narxlari. Offline-first kesh, mobil ilova + veb versiya.</p>
+              <ul class="tags"><li>Offline-first</li><li>REST</li><li>Web</li></ul>
+              <a class="card-link" href="https://github.com/oyatillosadullayev55-u/valyuta-kursi-app" target="_blank" rel="noopener" aria-label="Valyuta Kursi — GitHub">↗</a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="web">
+            <div class="work-visual v-ball" aria-hidden="true">
+              <div class="pitch">
+                <span class="pl l1"></span><span class="pl l2"></span><span class="pl l3"></span>
+                <span class="ball"></span>
+                <span class="score">2 : 1</span>
               </div>
             </div>
-            <div class="project-body">
-              <h3>EduCenter</h3>
-              <p>O'quv markazi boshqaruvi: admin, o'qituvchi va o'quvchi uchun alohida kirish va panellar.</p>
-              <ul class="tags">
-                <li>Flutter</li><li>Rollar</li><li>Dashboard</li>
-              </ul>
-              <a class="project-link" href="https://github.com/oyatillosadullayev55-u/EduCenter" target="_blank" rel="noopener">GitHub'da ko'rish <span aria-hidden="true">→</span></a>
+            <div class="work-body">
+              <div class="work-meta"><span>O'yin · 3D</span><span>2026</span></div>
+              <h3>Fodball 3D</h3>
+              <p>Brauzerda o'ynaladigan 3D futbol o'yini: fizika, kamera va o'yin sikli TypeScript + Three.js'da. Yonida Flutter'dagi responsiv klub dashboardi.</p>
+              <ul class="tags"><li>Three.js</li><li>TypeScript</li><li>Material 3</li></ul>
+              <a class="card-link" href="https://github.com/oyatillosadullayev55-u/fodball-web" target="_blank" rel="noopener" aria-label="Fodball 3D — GitHub">↗</a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="mobile">
+            <div class="work-visual v-snake" aria-hidden="true">
+              <div class="phone"><div class="scr scr-dark">
+                <div class="s-head"><b>SCORE</b><b class="neon">1280</b></div>
+                <svg class="snake" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path d="M14 74 H38 V46 H66 V64 H86" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M14 74 H38 V46 H66 V64 H86" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="86" cy="22" r="4" fill="#f472b6"/>
+                </svg>
+                <div class="s-chips"><span>CLASSIC</span><span>5 MODES</span></div>
+              </div></div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span>O'yin</span><span>2026</span></div>
+              <h3>Snake Neon Ultimate</h3>
+              <p>CustomPainter bilan chizilgan neon o'yin: 5 rejim, skinlar do'koni, XP tizimi.</p>
+              <ul class="tags"><li>CustomPainter</li><li>Game loop</li><li>Animatsiya</li></ul>
+              <a class="card-link" href="https://github.com/oyatillosadullayev55-u/ilon-o-yini" target="_blank" rel="noopener" aria-label="Snake Neon — GitHub">↗</a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="backend">
+            <div class="work-visual v-bot" aria-hidden="true">
+              <div class="chat">
+                <p class="msg in">Assalomu alaykum! Narxlar qancha?</p>
+                <p class="msg out">Katalogdan tanlang 👇 RAG orqali aniq javob beraman.</p>
+                <p class="msg in">Buyurtma beraman</p>
+                <p class="typing"><i></i><i></i><i></i></p>
+              </div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span>SaaS · AI</span><span>2026</span></div>
+              <h3>AI Sales Agent</h3>
+              <p>O'zbekiston bizneslari uchun multi-tenant AI sotuv agenti: FastAPI, RAG, Telegram bot va saytga o'rnatiladigan chat vidjet.</p>
+              <ul class="tags"><li>FastAPI</li><li>RAG</li><li>Multi-tenant</li></ul>
+              <a class="card-link" href="https://github.com/oyatillosadullayev55-u/ai-sales-agent" target="_blank" rel="noopener" aria-label="AI Sales Agent — GitHub">↗</a>
+            </div>
+          </article>
+
+          <article class="work-card reveal" data-cat="mobile">
+            <div class="work-visual v-chat" aria-hidden="true">
+              <div class="phone"><div class="scr">
+                <div class="s-head"><b>Chat</b><i class="dot live"></i></div>
+                <p class="bub in">Salom! Loyiha qalay?</p>
+                <p class="bub out">Deploy qildim 🚀</p>
+                <p class="bub in">Zo'r, ko'raman</p>
+                <div class="s-input">Xabar yozing…</div>
+              </div></div>
+            </div>
+            <div class="work-body">
+              <div class="work-meta"><span>Real vaqt</span><span>2026</span></div>
+              <h3>Chat</h3>
+              <p>Firebase Auth, Firestore stream'lari va push-bildirishnomalar bilan real vaqt chat.</p>
+              <ul class="tags"><li>Firebase</li><li>Streams</li><li>FCM</li></ul>
+              <a class="card-link" href="https://github.com/oyatillosadullayev55-u/chat" target="_blank" rel="noopener" aria-label="Chat — GitHub">↗</a>
             </div>
           </article>
         </div>
 
-        <header class="section-head section-head-sm reveal">
-          <p class="kicker"><span class="num">02</span> To'plam</p>
-          <h3>Boshqa loyihalar</h3>
-          <p class="section-sub">Kichikroq ilovalar va UI tajribalari.</p>
+        <details class="more-work reveal">
+          <summary>Yana loyihalar <span aria-hidden="true">+</span></summary>
+          <ul class="more-list">
+            <li><a href="https://github.com/oyatillosadullayev55-u/ob-havo" target="_blank" rel="noopener"><b>Ob-havo</b><span>Open-Meteo, shahar qidiruvi, geolokatsiya</span><em>Flutter</em></a></li>
+            <li><a href="https://github.com/oyatillosadullayev55-u/Flutter-quiz" target="_blank" rel="noopener"><b>Flutter Quiz</b><span>Modul va mavzular, lokal progress</span><em>Flutter</em></a></li>
+            <li><a href="https://github.com/oyatillosadullayev55-u/Steps" target="_blank" rel="noopener"><b>Steps</b><span>Qadam va masofa trackeri, tarix</span><em>Flutter</em></a></li>
+            <li><a href="https://github.com/oyatillosadullayev55-u/Musiqa-pleyer-ilovasi" target="_blank" rel="noopener"><b>Music Player</b><span>Kutubxona, ijro, sevimlilar</span><em>Flutter</em></a></li>
+            <li><a href="https://github.com/oyatillosadullayev55-u/fodball" target="_blank" rel="noopener"><b>Fodball Dashboard</b><span>Responsiv klub dashboardi, Material 3</span><em>Flutter</em></a></li>
+            <li><a href="https://github.com/oyatillosadullayev55-u/ustoz_ai_bot" target="_blank" rel="noopener"><b>UstozAI</b><span>O'zbek tilidagi ta'lim boti, aiogram 3</span><em>Python</em></a></li>
+            <li><a href="https://github.com/oyatillosadullayev55-u/smm-bot" target="_blank" rel="noopener"><b>SMM bot</b><span>Katalog, balans, to'lov, admin panel</span><em>Python</em></a></li>
+            <li><a href="https://github.com/oyatillosadullayev55-u/Kamkulator" target="_blank" rel="noopener"><b>Kamkulator</b><span>Maxsus klaviatura, ajratilgan mantiq</span><em>Flutter</em></a></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- ENGINEERING -->
+    <section class="section section-alt" id="engineering">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker"><span>03</span> Muhandislik yondashuvi</p>
+          <h2>Kod — bu <em class="serif">mahsulot</em>ning poydevori.</h2>
+          <p class="section-sub">Ilova birinchi relizdan keyin ham o'sishi kerak. Shuning uchun har loyihani kengaytirish, test qilish va jamoa bilan ishlash oson bo'ladigan qilib quraman.</p>
         </header>
 
-        <div class="mini-grid">
-          <a class="mini-card reveal" href="https://github.com/oyatillosadullayev55-u/chat" target="_blank" rel="noopener">
-            <span class="mini-icon" style="--m1:#0e7490;--m2:#22d3ee" aria-hidden="true">C</span>
-            <span class="mini-body"><strong>Chat</strong><span>Firebase Auth va Firestore bilan real vaqt chat.</span></span>
-          </a>
-          <a class="mini-card reveal" href="https://github.com/oyatillosadullayev55-u/ob-havo" target="_blank" rel="noopener">
-            <span class="mini-icon" style="--m1:#1d4ed8;--m2:#60a5fa" aria-hidden="true">OH</span>
-            <span class="mini-body"><strong>Ob-havo</strong><span>Open-Meteo prognozi, shahar qidiruvi va geolokatsiya.</span></span>
-          </a>
-          <a class="mini-card reveal" href="https://github.com/oyatillosadullayev55-u/Flutter-quiz" target="_blank" rel="noopener">
-            <span class="mini-icon" style="--m1:#7c3aed;--m2:#c084fc" aria-hidden="true">Q</span>
-            <span class="mini-body"><strong>Flutter Quiz</strong><span>Modul va mavzular bo'yicha testlar, saqlanadigan natijalar.</span></span>
-          </a>
-          <a class="mini-card reveal" href="https://github.com/oyatillosadullayev55-u/Steps" target="_blank" rel="noopener">
-            <span class="mini-icon" style="--m1:#047857;--m2:#34d399" aria-hidden="true">ST</span>
-            <span class="mini-body"><strong>Steps</strong><span>Kunlik qadam va masofa trackeri: tarix va statistika.</span></span>
-          </a>
-          <a class="mini-card reveal" href="https://github.com/oyatillosadullayev55-u/Musiqa-pleyer-ilovasi" target="_blank" rel="noopener">
-            <span class="mini-icon" style="--m1:#be123c;--m2:#fb7185" aria-hidden="true">MP</span>
-            <span class="mini-body"><strong>Music Player</strong><span>Kutubxona, ijro boshqaruvi, sevimlilar va YouTube sahifasi.</span></span>
-          </a>
-          <a class="mini-card reveal" href="https://github.com/oyatillosadullayev55-u/Kamkulator" target="_blank" rel="noopener">
-            <span class="mini-icon" style="--m1:#a16207;--m2:#facc15" aria-hidden="true">K</span>
-            <span class="mini-body"><strong>Kamkulator</strong><span>Maxsus klaviatura va hisoblash mantiqi ajratilgan kalkulyator.</span></span>
-          </a>
-          <a class="mini-card reveal" href="https://github.com/oyatillosadullayev55-u/onlain-shop" target="_blank" rel="noopener">
-            <span class="mini-icon" style="--m1:#4338ca;--m2:#818cf8" aria-hidden="true">OS</span>
-            <span class="mini-body"><strong>Onlayn Shop</strong><span>Mebel katalogi va xarid interfeysi.</span></span>
-          </a>
-          <a class="mini-card reveal" href="https://github.com/oyatillosadullayev55-u/Animation_2" target="_blank" rel="noopener">
-            <span class="mini-icon" style="--m1:#0f766e;--m2:#2dd4bf" aria-hidden="true">AN</span>
-            <span class="mini-body"><strong>Animation Playground</strong><span>Implicit va explicit animatsiyalar, bounce effektlari.</span></span>
-          </a>
+        <div class="eng-grid">
+          <ol class="principles reveal">
+            <li>
+              <span class="p-num">01</span>
+              <div><h3>Clean Architecture</h3><p>Presentation · Domain · Data qatlamlari. Biznes mantiq Flutter'ga bog'liq emas — uni alohida test qilish va qayta ishlatish mumkin.</p></div>
+            </li>
+            <li>
+              <span class="p-num">02</span>
+              <div><h3>Oldindan aytib bo'ladigan state</h3><p>Riverpod yoki BLoC — vazifaga qarab. Immutable modellar (freezed), aniq loading / data / error holatlari.</p></div>
+            </li>
+            <li>
+              <span class="p-num">03</span>
+              <div><h3>Offline-first ma'lumot</h3><p>Repository pattern, kesh siyosatlari va Dio interceptor'lari: token yangilash, retry, xatoliklarni bir joyda boshqarish.</p></div>
+            </li>
+            <li>
+              <span class="p-num">04</span>
+              <div><h3>Ishlash tezligi</h3><p>const widget'lar, RepaintBoundary, ro'yxatlarni lazy build qilish, DevTools bilan jank'ni o'lchab tuzatish.</p></div>
+            </li>
+            <li>
+              <span class="p-num">05</span>
+              <div><h3>Sifat va avtomatlashtirish</h3><p>Unit va widget testlar, very_good_analysis lint'lari, GitHub Actions'da build va tekshiruvlar.</p></div>
+            </li>
+          </ol>
+
+          <div class="code-panel reveal">
+            <div class="tabs" role="tablist" aria-label="Kod namunalari">
+              <button class="tab is-active" type="button" role="tab" aria-selected="true" aria-controls="code-arch" id="tab-arch">struktura</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="code-repo" id="tab-repo">repository.dart</button>
+              <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="code-test" id="tab-test">test.dart</button>
+            </div>
+<pre class="code-pane is-active" id="code-arch" role="tabpanel" aria-labelledby="tab-arch"><code><span class="c">lib/</span>
+├── <span class="t">core/</span>          <span class="c"># theme, router, DI, network</span>
+├── <span class="t">features/</span>
+│   └── <span class="f">orders/</span>
+│       ├── <span class="k">data/</span>         <span class="c"># DTO, API, repo impl</span>
+│       ├── <span class="k">domain/</span>       <span class="c"># entity, use-case</span>
+│       └── <span class="k">presentation/</span> <span class="c"># UI, controllers</span>
+└── <span class="t">main.dart</span>
+<span class="c">test/</span>  <span class="c"># mirror of lib/</span></code></pre>
+<pre class="code-pane" id="code-repo" role="tabpanel" aria-labelledby="tab-repo" hidden><code><span class="k">class</span> <span class="t">OrdersRepositoryImpl</span> <span class="k">implements</span> <span class="t">OrdersRepository</span> {
+  <span class="t">OrdersRepositoryImpl</span>(<span class="k">this</span>._api, <span class="k">this</span>._cache);
+
+  <span class="k">final</span> <span class="t">OrdersApi</span> _api;
+  <span class="k">final</span> <span class="t">OrdersCache</span> _cache;
+
+  <span class="k">@override</span>
+  <span class="t">Future</span>&lt;<span class="t">Result</span>&lt;<span class="t">List</span>&lt;<span class="t">Order</span>&gt;&gt;&gt; <span class="f">getOrders</span>() <span class="k">async</span> {
+    <span class="k">try</span> {
+      <span class="k">final</span> dto = <span class="k">await</span> _api.<span class="f">fetchOrders</span>();
+      <span class="k">await</span> _cache.<span class="f">save</span>(dto);
+      <span class="k">return</span> <span class="t">Ok</span>(dto.<span class="f">map</span>((e) =&gt; e.<span class="f">toEntity</span>()).<span class="f">toList</span>());
+    } <span class="k">on</span> <span class="t">NetworkException</span> {
+      <span class="k">final</span> cached = <span class="k">await</span> _cache.<span class="f">read</span>();
+      <span class="k">return</span> cached != <span class="k">null</span> ? <span class="t">Ok</span>(cached) : <span class="k">const</span> <span class="t">Err</span>(<span class="t">Failure</span>.offline);
+    }
+  }
+}</code></pre>
+<pre class="code-pane" id="code-test" role="tabpanel" aria-labelledby="tab-test" hidden><code><span class="f">group</span>(<span class="s">'OrdersRepository'</span>, () {
+  <span class="f">test</span>(<span class="s">'tarmoq yo\'q bo\'lsa keshdan qaytaradi'</span>, () <span class="k">async</span> {
+    <span class="f">when</span>(() =&gt; api.<span class="f">fetchOrders</span>())
+        .<span class="f">thenThrow</span>(<span class="t">NetworkException</span>());
+    <span class="f">when</span>(() =&gt; cache.<span class="f">read</span>())
+        .<span class="f">thenAnswer</span>((_) <span class="k">async</span> =&gt; [fakeOrder]);
+
+    <span class="k">final</span> result = <span class="k">await</span> repo.<span class="f">getOrders</span>();
+
+    <span class="f">expect</span>(result, <span class="f">isA</span>&lt;<span class="t">Ok</span>&gt;());
+  });
+});</code></pre>
+          </div>
         </div>
 
-        <div class="bots-panel reveal">
-          <div class="bots-copy">
-            <p class="kicker"><span class="num">03</span> Python</p>
-            <h3>Botlar va backend</h3>
-            <p>Telegram botlari va AI'ga asoslangan servislar — aiogram, FastAPI va ma'lumotlar bazasi bilan.</p>
-          </div>
-          <ul class="bots-list">
-            <li><a href="https://github.com/oyatillosadullayev55-u/ustoz_ai_bot" target="_blank" rel="noopener"><strong>UstozAI</strong><span>O'zbek tilidagi ta'lim boti · aiogram 3</span></a></li>
-            <li><a href="https://github.com/oyatillosadullayev55-u/smm-bot" target="_blank" rel="noopener"><strong>SMM bot</strong><span>Katalog, balans, to'lov va admin panel</span></a></li>
-            <li><a href="https://github.com/oyatillosadullayev55-u/ai-sales-agent" target="_blank" rel="noopener"><strong>AI Sales Agent</strong><span>FastAPI, RAG va Telegram integratsiyasi</span></a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-about" id="about">
-      <div class="wrap about-grid">
-        <div class="about-copy reveal">
-          <p class="kicker"><span class="num">04</span> Men haqimda</p>
-          <h2>Kod yozishdan tashqari — mahsulotni oxirigacha yetkazish.</h2>
-          <p>Flutter bilan mustaqil loyihalar ustida ishlayman: o'yinlar, moliyaviy ilovalar, ta'lim va yetkazib berish mahsulotlari. Har bir loyihada interfeys, ma'lumotlar oqimi va barqarorlikni birga o'ylayman.</p>
-          <p>REST API'lar, Firebase va lokal saqlash bilan ishlaganman; Python'da Telegram botlari va backend servislarini ham yozaman. Yangi texnologiyalarni amaliy loyiha orqali o'rganaman.</p>
-          <div class="about-actions">
-            <a class="btn btn-ghost" href="https://github.com/oyatillosadullayev55-u" target="_blank" rel="noopener">GitHub profilim</a>
-            <a class="text-link" href="#contact">Bog'lanish <span aria-hidden="true">→</span></a>
-          </div>
-        </div>
-
-        <div class="skill-card reveal">
-          <div class="skill-group">
-            <h3>Mobil</h3>
-            <ul class="chips"><li>Flutter</li><li>Dart</li><li>Material 3</li><li>CustomPainter</li><li>Animatsiya</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Ma'lumot</h3>
-            <ul class="chips"><li>REST API</li><li>Firebase</li><li>Supabase</li><li>SQLite</li><li>shared_preferences</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Python</h3>
-            <ul class="chips"><li>aiogram</li><li>FastAPI</li><li>SQLite</li><li>AI integratsiya</li></ul>
-          </div>
-          <div class="skill-group">
-            <h3>Asboblar</h3>
-            <ul class="chips"><li>Git</li><li>GitHub</li><li>Android Studio</li><li>VS Code</li></ul>
-          </div>
+        <div class="process reveal">
+          <div class="step"><span>01</span><h3>Tahlil</h3><p>Talablar, foydalanuvchi oqimlari, API kontrakti.</p></div>
+          <div class="step"><span>02</span><h3>Dizayn → UI</h3><p>Figma'dan piksel-aniq, responsiv, design token'lar bilan.</p></div>
+          <div class="step"><span>03</span><h3>Qurish</h3><p>Feature-first struktura, kod review, testlar.</p></div>
+          <div class="step"><span>04</span><h3>Reliz</h3><p>Play Market / App Store, monitoring va yangilanishlar.</p></div>
         </div>
       </div>
     </section>
 
+    <!-- STACK -->
+    <section class="section" id="stack">
+      <div class="wrap">
+        <header class="section-head reveal">
+          <p class="kicker"><span>04</span> Texnologiyalar</p>
+          <h2>Ish <em class="serif">asboblari</em>m.</h2>
+        </header>
+
+        <div class="stack-grid">
+          <div class="stack-card reveal">
+            <div class="stack-ico" aria-hidden="true">📱</div>
+            <h3>Mobil & UI</h3>
+            <ul class="chips"><li>Flutter</li><li>Dart 3</li><li>Material 3</li><li>CustomPainter</li><li>Animatsiyalar</li><li>go_router</li><li>Responsiv layout</li></ul>
+          </div>
+          <div class="stack-card reveal">
+            <div class="stack-ico" aria-hidden="true">🧠</div>
+            <h3>Arxitektura & State</h3>
+            <ul class="chips"><li>Clean Architecture</li><li>Riverpod</li><li>BLoC</li><li>freezed</li><li>get_it</li><li>Repository pattern</li></ul>
+          </div>
+          <div class="stack-card reveal">
+            <div class="stack-ico" aria-hidden="true">☁️</div>
+            <h3>Ma'lumot & Backend</h3>
+            <ul class="chips"><li>Firebase</li><li>Supabase</li><li>Dio · REST</li><li>SQLite / Hive</li><li>NestJS</li><li>FastAPI</li></ul>
+          </div>
+          <div class="stack-card reveal">
+            <div class="stack-ico" aria-hidden="true">🤖</div>
+            <h3>AI & Botlar</h3>
+            <ul class="chips"><li>Claude AI</li><li>RAG</li><li>aiogram 3</li><li>Telegram Bot API</li></ul>
+          </div>
+          <div class="stack-card reveal">
+            <div class="stack-ico" aria-hidden="true">🛠️</div>
+            <h3>Sifat & DevOps</h3>
+            <ul class="chips"><li>flutter_test</li><li>mocktail</li><li>GitHub Actions</li><li>Git flow</li><li>DevTools</li></ul>
+          </div>
+          <div class="stack-card reveal">
+            <div class="stack-ico" aria-hidden="true">🌐</div>
+            <h3>Web</h3>
+            <ul class="chips"><li>TypeScript</li><li>React</li><li>Three.js</li><li>HTML / CSS</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVITY -->
+    <section class="section section-alt" id="activity">
+      <div class="wrap">
+        <header class="section-head section-head-row reveal">
+          <div>
+            <p class="kicker"><span>05</span> GitHub faolligi</p>
+            <h2>Hozir nima ustida <em class="serif">ishlayapman</em>.</h2>
+          </div>
+          <p class="live-note"><span class="pulse" aria-hidden="true"></span> GitHub API'dan jonli</p>
+        </header>
+
+        <div class="activity-grid" id="activityGrid" aria-live="polite">
+          <a class="repo reveal" href="https://github.com/oyatillosadullayev55-u/FoodGO" target="_blank" rel="noopener"><b>FoodGO</b><p>Food delivery app built with Flutter, Riverpod and Supabase.</p><span class="lang" style="--lc:#00b4ab">Dart</span></a>
+          <a class="repo reveal" href="https://github.com/oyatillosadullayev55-u/valyuta-kursi-app" target="_blank" rel="noopener"><b>valyuta-kursi-app</b><p>Markaziy bank kurslari, konvertor, hamyon va kripto.</p><span class="lang" style="--lc:#00b4ab">Dart</span></a>
+          <a class="repo reveal" href="https://github.com/oyatillosadullayev55-u/fodball-web" target="_blank" rel="noopener"><b>fodball-web</b><p>Brauzerda o'ynaladigan 3D futbol o'yini.</p><span class="lang" style="--lc:#3178c6">TypeScript</span></a>
+          <a class="repo reveal" href="https://github.com/oyatillosadullayev55-u/ai-national-certificate" target="_blank" rel="noopener"><b>ai-national-certificate</b><p>NestJS + FastAPI (Claude AI) + React admin + Flutter.</p><span class="lang" style="--lc:#3178c6">TypeScript</span></a>
+          <a class="repo reveal" href="https://github.com/oyatillosadullayev55-u/ustoz_ai_bot" target="_blank" rel="noopener"><b>ustoz_ai_bot</b><p>O'zbek tilidagi ta'lim Telegram boti.</p><span class="lang" style="--lc:#3572a5">Python</span></a>
+          <a class="repo reveal" href="https://github.com/oyatillosadullayev55-u/ai-sales-agent" target="_blank" rel="noopener"><b>ai-sales-agent</b><p>Multi-tenant AI sales SaaS: FastAPI, RAG, Telegram.</p><span class="lang" style="--lc:#3572a5">Python</span></a>
+        </div>
+
+        <div class="lang-bar reveal" id="langBar" aria-label="Tillar bo'yicha taqsimot"></div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
     <section class="section" id="contact">
       <div class="wrap">
-        <div class="contact-panel reveal">
-          <div class="contact-glow" aria-hidden="true"></div>
-          <div class="contact-copy">
-            <p class="kicker"><span class="num">05</span> Aloqa</p>
-            <h2>Birga ishlaymizmi?</h2>
-            <p>Loyiha, internship yoki hamkorlik bo'yicha yozing. Telegram'da odatda tez javob beraman.</p>
-          </div>
+        <div class="contact reveal">
+          <div class="contact-bg" aria-hidden="true"></div>
+          <p class="kicker"><span>06</span> Aloqa</p>
+          <h2>Keyingi ilovangizni <em class="serif">birga</em> quramiz.</h2>
+          <p class="contact-sub">Loyiha, to'liq stavka yoki freelance hamkorlik — Telegram'da tez javob beraman.</p>
           <div class="contact-actions">
-            <a class="btn btn-primary" href="https://t.me/Oyatillo_4349" target="_blank" rel="noopener">
+            <a class="btn btn-primary btn-lg" href="https://t.me/Oyatillo_4349" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21.5 4.3 18.6 19c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.5.4-.9.4l.3-4.4 8.1-7.3c.4-.3-.1-.5-.5-.2L7.5 12.6 3.2 11.3c-1-.3-1-1 .2-1.4l16.4-6.3c.8-.3 1.5.2 1.2 1.2z" fill="currentColor"/></svg>
               @Oyatillo_4349
             </a>
-            <a class="btn btn-ghost" href="mailto:oyatillosadullayev55@gmail.com">Email yozish</a>
+            <button class="btn btn-ghost btn-lg copy-btn" id="copyEmail" type="button" data-email="oyatillosadullayev55@gmail.com">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <span class="copy-label">oyatillosadullayev55@gmail.com</span>
+            </button>
           </div>
-          <p class="contact-note">Yoki GitHub'da: <a href="https://github.com/oyatillosadullayev55-u" target="_blank" rel="noopener">oyatillosadullayev55-u</a></p>
         </div>
       </div>
     </section>
@@ -346,7 +526,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p>© <span id="year">2026</span> Oyatillo Sa'dullayev · Flutter dasturchi</p>
+      <p>© <span id="year">2026</span> Oyatillo Sa'dullayev · Flutter Engineer</p>
       <nav aria-label="Footer navigatsiya">
         <a href="privacy.html">Maxfiylik siyosati</a>
         <a href="https://github.com/oyatillosadullayev55-u" target="_blank" rel="noopener">GitHub</a>
@@ -354,6 +534,18 @@
       </nav>
     </div>
   </footer>
+
+  <!-- Command palette -->
+  <div class="palette" id="palette" hidden>
+    <div class="palette-backdrop" data-close></div>
+    <div class="palette-box" role="dialog" aria-modal="true" aria-label="Buyruqlar paneli">
+      <input class="palette-input" id="paletteInput" type="text" placeholder="Qayerga o'tamiz? (masalan: FoodGO, aloqa)" autocomplete="off" aria-controls="paletteList">
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+      <div class="palette-foot"><span><kbd>↑</kbd><kbd>↓</kbd> tanlash</span><span><kbd>Enter</kbd> ochish</span><span><kbd>Esc</kbd> yopish</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
