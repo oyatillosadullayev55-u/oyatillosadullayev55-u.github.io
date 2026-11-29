@@ -22,6 +22,7 @@
   <link rel="preload" as="image" href="assets/oyatillo.webp">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fx.css">
+  <link rel="stylesheet" href="fx2.css">
   <script>
     (function () {
       var t = null;
@@ -29,6 +30,7 @@
       if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', t);
       document.documentElement.classList.add('js');
+      try { if (sessionStorage.getItem('intro-seen')) document.documentElement.classList.add('intro-seen'); sessionStorage.setItem('intro-seen', '1'); } catch (e) {}
     })();
   </script>
   <script type="application/ld+json">
@@ -46,6 +48,14 @@
   </script>
 </head>
 <body>
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <span class="intro-logo">OS</span>
+      <span class="intro-name">Oyatillo Sa'dullayev</span>
+      <span class="intro-bar"><i></i></span>
+      <span class="intro-count" id="introCount">0</span>
+    </div>
+  </div>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Asosiy qismga o'tish</a>
   <div class="grain" aria-hidden="true"></div>
@@ -566,5 +576,6 @@
 
   <script src="script.js"></script>
   <script src="fx.js"></script>
+  <script src="fx2.js"></script>
 </body>
 </html>
