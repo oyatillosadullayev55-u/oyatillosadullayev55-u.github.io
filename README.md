@@ -14,12 +14,13 @@ Sayt sof HTML, CSS va JavaScript'da yozilgan — build qadami yo'q. Fayllarni re
 | — | **Bosh qism (hero)** | Rasm, almashib yoziladigan sarlavha, kod kartasi, "60 fps" belgisi, osilgan chiroq |
 | — | **Manifest** | Skroll bilan so'zma-so'z yonadigan katta matn va hisoblagichlar |
 | 01 | **Flagship loyiha** | AI National Certificate: muammo / yechim / rol va arxitektura sxemasi |
-| 02 | **Tanlangan ishlar** | 6 ta loyiha kartasi (Mobil / Web / Backend filtri) va "Yana loyihalar" ro'yxati |
+| 02 | **Tanlangan ishlar** | 6 ta loyiha kartasi (Mobil / Web / Backend filtri), jonli demo havolalari va "Yana loyihalar" ro'yxati |
 | 03 | **Muhandislik yondashuvi** | 5 ta tamoyil va almashtiriladigan kod tablari |
 | 04 | **Ish jarayoni** | Kompyuterda pinlanib gorizontal suriladigan 4 ta bosqich kartasi |
 | 05 | **Texnologiyalar** | 6 ta stek kategoriyasi |
 | 06 | **GitHub faolligi** | GitHub API'dan jonli olinadigan so'nggi repolar va tillar ulushi |
-| 07 | **Aloqa** | Telegram va email nusxalash tugmasi |
+| 07 | **Xizmatlar** | 4 ta xizmat, boshlang'ich narxlar, muddatlar va to'lov sharti |
+| 08 | **Aloqa** | Telegram, email nusxalash, Instagram / Telegram kanal / GitHub havolalari |
 | — | **Footer** | Katta "OYATILLO" yozuvi, jonli O'zbekiston vaqti |
 
 Alohida sahifa: `privacy.html` — mobil ilovalar uchun maxfiylik siyosati.
