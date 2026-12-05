@@ -293,14 +293,17 @@
       { label: 'Ish jarayoni', hint: 'bo\'lim', href: '#process' },
       { label: 'Texnologiyalar steki', hint: 'bo\'lim', href: '#stack' },
       { label: 'GitHub faolligi', hint: 'bo\'lim', href: '#activity' },
+      { label: 'Xizmatlar va narxlar', hint: 'bo\'lim', href: '#services' },
       { label: 'Aloqa', hint: 'bo\'lim', href: '#contact' },
       { label: 'FoodGO', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/FoodGO' },
       { label: 'Valyuta Kursi', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/valyuta-kursi-app' },
-      { label: 'Fodball 3D', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/fodball-web' },
+      { label: 'Football Legends (Unity)', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/fodball-apk' },
+      { label: 'Valyuta kursi — jonli demo', hint: 'demo ↗', href: 'https://' + GH_USER + '.github.io/valyuta-kursi-web/' },
       { label: 'Snake Neon Ultimate', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/ilon-o-yini' },
       { label: 'AI Sales Agent', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/ai-sales-agent' },
       { label: 'Telegram: @Oyatillo_4349', hint: 'aloqa ↗', href: 'https://t.me/Oyatillo_4349' },
       { label: 'GitHub profil', hint: 'havola ↗', href: 'https://github.com/' + GH_USER },
+      { label: 'Instagram: @oyatillo_4349', hint: 'havola ↗', href: 'https://instagram.com/oyatillo_4349' },
       { label: 'Mavzuni almashtirish (yorug\' / qorong\'i)', hint: 'amal', action: function () { themeBtn && themeBtn.click(); } },
       { label: 'Email manzilni nusxalash', hint: 'amal', action: function () { copyBtn && copyBtn.click(); } }
     ];
