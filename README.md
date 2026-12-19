@@ -1,6 +1,6 @@
 # Oyatillo Sa'dullayev — Portfolio
 
-Flutter Engineer portfolio sayti. GitHub Pages'da ishlaydi:
+Junior Flutter & Full-Stack dasturchi portfolio sayti. GitHub Pages'da ishlaydi:
 **https://oyatillosadullayev55-u.github.io/**
 
 Sayt sof HTML, CSS va JavaScript'da yozilgan — build qadami yo'q. Fayllarni repoga push qilsangiz, GitHub Pages 1–2 daqiqada yangilaydi.
@@ -11,7 +11,7 @@ Sayt sof HTML, CSS va JavaScript'da yozilgan — build qadami yo'q. Fayllarni re
 
 | # | Bo'lim | Nima bor |
 |---|--------|----------|
-| — | **Bosh qism (hero)** | Rasm, almashib yoziladigan sarlavha, kod kartasi, "60 fps" belgisi, osilgan chiroq |
+| — | **Bosh qism (hero)** | Rasm, kod kartasi, "60 fps" belgisi, osilgan chiroq |
 | — | **Manifest** | Skroll bilan so'zma-so'z yonadigan katta matn va hisoblagichlar |
 | 01 | **Flagship loyiha** | AI National Certificate: muammo / yechim / rol va arxitektura sxemasi |
 | 02 | **Tanlangan ishlar** | 6 ta loyiha kartasi (Mobil / Web / Backend filtri), jonli demo havolalari va "Yana loyihalar" ro'yxati |
@@ -59,7 +59,7 @@ Har bir effekt qatlami mustaqil: biror fayl yuklanmasa ham sayt ishlayveradi.
 - **SEO** — meta teglar, Open Graph, JSON-LD (Person schema).
 
 ### Animatsiyalar
-- **Bosh qism:** almashib yoziladigan sarlavha, sichqonchaga tortiladigan zarrachalar tarmog'i, o'zi yoziladigan kod kartasi, aylanuvchi rang chegarali portret, sichqoncha tegsa sakraydigan harflar.
+- **Bosh qism:** sichqonchaga tortiladigan zarrachalar tarmog'i, o'zi yoziladigan kod kartasi, aylanuvchi rang chegarali portret, sichqoncha tegsa sakraydigan harflar.
 - **Kirish ekrani:** "OS" logotipi va 0→100% hisoblagich (har sessiyada bir marta).
 - **Skroll (GSAP + Lenis):** silliq inersiyali skroll, hero'ning chiqib ketishi, manifest so'zlarining yonishi, pinlangan gorizontal "Ish jarayoni", arxitektura bloklarining yig'ilishi, aloqa panelining kattalashishi.
 - **Sarlavhalar:** so'zma-so'z ko'tarilib chiqadi; kichik yozuvlar "harflarni aralashtirib" ochiladi; rangli so'zlarda gradient yaltiraydi.
@@ -127,7 +127,6 @@ GitHub Pages `main` branch'dan avtomatik yangilanadi (1–2 daqiqa). Eski versiy
 | Nimani | Qayerda |
 |--------|---------|
 | Rasm | `assets/oyatillo.webp` faylini almashtiring |
-| Sarlavhadagi almashinadigan so'zlar | `index.html` → `id="rotator"` → `data-words="...|...|..."` |
 | Loyihalar | `index.html` → `id="workGrid"` ichidagi `<article class="work-card">` bloklari |
 | Manifest matni | `index.html` → `id="manifestoText"` |
 | Telegram / email | `index.html` ichida `t.me/Oyatillo_4349` va `data-email` |

@@ -295,7 +295,7 @@
       { label: 'GitHub faolligi', hint: 'bo\'lim', href: '#activity' },
       { label: 'Xizmatlar va narxlar', hint: 'bo\'lim', href: '#services' },
       { label: 'Aloqa', hint: 'bo\'lim', href: '#contact' },
-      { label: 'FoodGO', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/FoodGO' },
+      { label: 'OsonGo', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/FoodGO' },
       { label: 'Valyuta Kursi', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/valyuta-kursi-app' },
       { label: 'Football Legends (Unity)', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/fodball-apk' },
       { label: 'Valyuta kursi — jonli demo', hint: 'demo ↗', href: 'https://' + GH_USER + '.github.io/valyuta-kursi-web/' },

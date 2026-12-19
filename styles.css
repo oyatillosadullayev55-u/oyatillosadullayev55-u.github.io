@@ -219,7 +219,7 @@ kbd {
   padding: 7px 14px 7px 12px; border-radius: 999px; font-size: 13px; color: var(--text-2);
   border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, transparent);
 }
-.hero-title { margin-top: 26px; font-size: clamp(40px, 6.4vw, 80px); font-weight: 600; letter-spacing: -.045em; line-height: 1.02; }
+.hero-title { margin-top: 26px; font-size: clamp(28px, 3.6vw, 54px); font-weight: 600; letter-spacing: -.045em; line-height: 1.1; }
 .hero-title .line { display: block; }
 .hero-title .serif { color: var(--brand); }
 .lead { margin-top: 24px; max-width: 560px; font-size: clamp(16px, 1.6vw, 18px); color: var(--text-2); }
