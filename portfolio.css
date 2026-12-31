@@ -144,3 +144,5 @@ dialog div{max-height:55vh;overflow:auto}
  *{transition:none!important}
 }
 .apk{overflow-wrap:anywhere}
+.art8 strong{font-size:clamp(18px,2vw,28px);letter-spacing:3px}
+.skip:not(:focus){clip-path:inset(100%)}

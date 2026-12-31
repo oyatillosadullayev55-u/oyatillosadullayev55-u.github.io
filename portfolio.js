@@ -84,6 +84,11 @@ input.onkeydown = event => {
   }
 };
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && dialog.open) {
+    event.preventDefault();
+    dialog.close();
+    return;
+  }
   if (event.key === 'Escape' && $('#nav').classList.contains('open')) {
     menu(false);
     $('#menu').focus();

@@ -41,6 +41,7 @@ with sync_playwright() as app:
                 assert (root / url).is_file(), url
         for width in (320,390,768,820,1024,1440):
             page.set_viewport_size({'width':width,'height':900})
+            page.evaluate('window.scrollTo(0, 0)')
             page.screenshot(path=f'previews/{code}-{width}.png',full_page=True)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (code, width)
             assert page.locator('figure img').evaluate('e=>e.naturalWidth>0')
@@ -58,6 +59,7 @@ with sync_playwright() as app:
         page.fill('dialog input','EDUCENTER')
         assert page.locator('dialog a').count() == 1
         page.keyboard.press('Escape')
+        page.wait_for_selector('dialog', state='hidden')
         page.click('#theme')
         theme = page.locator('html').get_attribute('data-theme')
         page.reload()

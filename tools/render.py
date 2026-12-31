@@ -56,8 +56,13 @@ def render(lang):
     cards = []
     for n, (repo, title, category, stack, desc) in enumerate(PROJECTS):
         apk = f' data-release="{repo}"' if category == 'mobile' else ''
+        visual = VISUALS[n]
+        if n == 1:
+            visual = visual.replace('Salom! Olma bormi?', tr('Salom! Olma bormi?|Do you have apples?|Яблоки есть?'))
+            visual = visual.replace('Ha, qancha kerak?', tr('Ha, qancha kerak?|Yes, how many?|Да, сколько нужно?'))
+            visual = visual.replace('2 kg, iltimos.', tr('2 kg, iltimos.|2 kg, please.|2 кг, пожалуйста.'))
         cards.append(f'''<article data-category="{category}"{apk}>
-          <div class="art art{n}">{VISUALS[n]}</div>
+          <div class="art art{n}">{visual}</div>
           <div class="body"><small>{stack}</small>
           <h3><a href="{GIT}{repo}">{title} <span>↗</span></a></h3>
           <p>{tr(desc)}</p></div></article>''')
