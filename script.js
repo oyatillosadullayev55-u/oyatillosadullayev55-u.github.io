@@ -298,7 +298,6 @@
       { label: 'OsonGo', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/FoodGO' },
       { label: 'Valyuta Kursi', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/valyuta-kursi-app' },
       { label: 'Football Legends (Unity)', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/fodball-apk' },
-      { label: 'Valyuta kursi — jonli demo', hint: 'demo ↗', href: 'https://' + GH_USER + '.github.io/valyuta-kursi-web/' },
       { label: 'Snake Neon Ultimate', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/ilon-o-yini' },
       { label: 'AI Sales Agent', hint: 'loyiha ↗', href: 'https://github.com/' + GH_USER + '/ai-sales-agent' },
       { label: 'Telegram: @Oyatillo_4349', hint: 'aloqa ↗', href: 'https://t.me/Oyatillo_4349' },
