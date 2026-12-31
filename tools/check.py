@@ -45,6 +45,10 @@ with sync_playwright() as app:
             page.screenshot(path=f'previews/{code}-{width}.png',full_page=True)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (code, width)
             assert page.locator('figure img').evaluate('e=>e.naturalWidth>0')
+            page.click('#find')
+            page.wait_for_selector('dialog[open]')
+            page.click('dialog button')
+            page.wait_for_selector('dialog', state='hidden')
             if width <= 800:
                 page.click('#menu')
                 page.click('nav a[href="#work"]')
