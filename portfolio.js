@@ -95,13 +95,29 @@ document.addEventListener('keydown', event => {
   }
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
     event.preventDefault();
-    menu(false);
-    input.value = '';
-    search();
-    if (!dialog.open) dialog.showModal();
-    input.focus();
+    openSearch();
   }
 });
+function openSearch() {
+  menu(false);
+  input.value = '';
+  search();
+  if (!dialog.open) dialog.showModal();
+  input.focus();
+}
+$('#find').onclick = openSearch;
+const sections = $$('#nav a').map(link => [link, $(link.hash)]);
+function updateNav() {
+  const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+  const active = bottom ? sections.at(-1) : sections.filter(([,el]) => el.getBoundingClientRect().top < 150).at(-1);
+  for (const pair of sections) {
+    if (pair === active) pair[0].setAttribute('aria-current','location');
+    else pair[0].removeAttribute('aria-current');
+  }
+}
+updateNav();
+window.addEventListener('scroll', updateNav, {passive:true});
+window.addEventListener('resize', updateNav);
 
 async function getJSON(path) {
   const response = await fetch(api + path, {signal: AbortSignal.timeout(6500)});
