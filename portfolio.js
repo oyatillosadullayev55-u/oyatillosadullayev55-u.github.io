@@ -238,16 +238,21 @@ motion.onclick = () => {
   resetTilt();
   try { localStorage.pauseMotion = paused ? '1' : '0'; } catch {}
 };
-if ('IntersectionObserver' in window) {
+// Older browsers use timed entrances instead of native scroll timelines.
+const scrollMotion = CSS.supports('animation-timeline:view()') &&
+  CSS.supports('animation-range:cover 0% cover 20%');
+if (!scrollMotion && 'IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
     let i = 0;
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      reveal.unobserve(entry.target);
+      if (!entry.isIntersecting) {
+        if (entry.boundingClientRect.top >= innerHeight) entry.target.classList.remove('enter');
+        continue;
+      }
       if (!animated()) continue;
       entry.target.style.setProperty('--delay', (i++ % 3) * 75 + 'ms');
       entry.target.classList.add('enter');
     }
   }, {threshold: .05});
-  for (const el of $$('article,.split,.contact-inner')) reveal.observe(el);
+  for (const el of $$('.row b,#work .head,article,#work details,.split>div:first-child,#engineering>div:last-child,#services li,#process,.contact-inner')) reveal.observe(el);
 }

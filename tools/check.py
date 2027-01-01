@@ -80,11 +80,24 @@ with sync_playwright() as app:
         print(code, 'passed')
     page.select_option('#language', 'en.html')
     page.wait_for_url('**/en.html*')
+    card = page.locator('article').first
+    assert card.evaluate('e=>getComputedStyle(e).animationName') == 'none'
     page.emulate_media(reduced_motion='no-preference')
     page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     page.wait_for_function("document.querySelector('.pearl').getAnimations().length > 0")
     assert page.locator('h1 em').evaluate('e=>getComputedStyle(e).animationName') == 'spectrum'
+    for width in (390, 1440):
+        page.set_viewport_size({'width':width,'height':900})
+        card.evaluate('''e => window.scrollTo({top:e.offsetTop - innerHeight + 80, behavior:"instant"})''')
+        page.wait_for_function('''() => {
+            const style = getComputedStyle(document.querySelector('article'));
+            return style.animationName === 'rise' && +style.opacity > .16 && +style.opacity < 1;
+        }''')
+        page.evaluate("window.scrollBy({top:330,behavior:'instant'})")
+        page.wait_for_function("() => +getComputedStyle(document.querySelector('article')).opacity > .99")
+        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     page.click('#motion')
+    assert card.evaluate('e=>getComputedStyle(e).animationName') == 'none'
     assert page.locator('h1 em').evaluate('e=>e.getAnimations().length') == 0
     assert page.locator('.pearl').evaluate('e=>e.getAnimations().length') == 0
     page.reload()
