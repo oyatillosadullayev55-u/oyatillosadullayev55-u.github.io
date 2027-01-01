@@ -88,14 +88,22 @@ with sync_playwright() as app:
     assert page.locator('h1 em').evaluate('e=>getComputedStyle(e).animationName') == 'spectrum'
     for width in (390, 1440):
         page.set_viewport_size({'width':width,'height':900})
-        card.evaluate('''e => window.scrollTo({top:e.offsetTop - innerHeight + 80, behavior:"instant"})''')
-        page.wait_for_function('''() => {
-            const style = getComputedStyle(document.querySelector('article'));
-            return style.animationName === 'rise' && +style.opacity > .16 && +style.opacity < 1;
-        }''')
-        page.evaluate("window.scrollBy({top:330,behavior:'instant'})")
-        page.wait_for_function("() => +getComputedStyle(document.querySelector('article')).opacity > .99")
-        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        for distance in (100, 580):
+            page.wait_for_function("document.querySelector('article').getBoundingClientRect().top > innerHeight")
+            page.evaluate("() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(()=>resolve(true))))")
+            card.evaluate('(e,d) => window.scrollTo({top:e.offsetTop-innerHeight+d,behavior:"instant"})', distance)
+            page.wait_for_function("""() => {
+                const el = document.querySelector('article');
+                const style = getComputedStyle(el);
+                return el.getAnimations().some(a=>a.effect.getTiming().duration === 900)
+                  && +style.opacity > .1 && +style.opacity < .95;
+            }""")
+            page.wait_for_function("""() => {
+                const el = document.querySelector('article');
+                return !el.getAnimations().length && +getComputedStyle(el).opacity === 1;
+            }""")
+            page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        print(width, 'slow and fast scroll passed')
     page.click('#motion')
     assert card.evaluate('e=>getComputedStyle(e).animationName') == 'none'
     assert page.locator('h1 em').evaluate('e=>e.getAnimations().length') == 0
@@ -111,6 +119,13 @@ with sync_playwright() as app:
     page.mouse.move(x - 100, y, steps=6)
     page.mouse.up()
     assert page.locator('.front img').get_attribute('src') == 'assets/restaurants.png'
+    page.emulate_media(reduced_motion='reduce')
+    page.wait_for_selector('#motion[aria-pressed=true]')
+    page.click('#motion')
+    card.evaluate('(e) => window.scrollTo({top:e.offsetTop-300,behavior:"instant"})')
+    page.wait_for_function("document.querySelector('article').getAnimations().length > 0")
+    page.click('#motion')
+    assert card.evaluate('e=>!e.getAnimations().length && +getComputedStyle(e).opacity===1')
     assert not errors, errors
     browser.close()
 server.shutdown()

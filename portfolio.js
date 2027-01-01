@@ -230,29 +230,89 @@ scene.onpointermove = event => {
   scene.style.setProperty('--tilt', (.5 - (event.clientY - rect.top) / rect.height) * 12 + 'deg');
 };
 scene.onpointerleave = resetTilt;
-reduced.addEventListener('change', resetTilt);
-motion.setAttribute('aria-pressed', String(root.classList.contains('paused')));
-motion.onclick = () => {
-  const paused = root.classList.toggle('paused');
-  motion.setAttribute('aria-pressed', String(paused));
+// The OS preference stays in effect unless the visitor explicitly plays
+// scroll effects for this page. Other decorative motion still stays off.
+const pauseLabel = motion.getAttribute('aria-label');
+let scrollOptIn = false;
+const running = new Map();
+function scrollEnabled() {
+  return !root.classList.contains('paused') && (!reduced.matches || scrollOptIn);
+}
+function syncMotion() {
   resetTilt();
-  try { localStorage.pauseMotion = paused ? '1' : '0'; } catch {}
+  const off = !scrollEnabled();
+  motion.setAttribute('aria-pressed', String(off));
+  motion.title = off ? (reduced.matches ? motion.dataset.scroll : motion.dataset.start) : pauseLabel;
+  motion.setAttribute('aria-label', motion.title);
+  if (off) {
+    for (const animation of running.values()) animation.cancel();
+    running.clear();
+    for (const item of $$('.waiting')) item.classList.remove('waiting');
+  }
+}
+reduced.addEventListener('change', () => {
+  scrollOptIn = false;
+  syncMotion();
+});
+motion.onclick = () => {
+  const pause = scrollEnabled();
+  scrollOptIn = reduced.matches && !pause;
+  root.classList.toggle('paused', pause);
+  try { localStorage.pauseMotion = pause ? '1' : '0'; } catch {}
+  syncMotion();
 };
-// Older browsers use timed entrances instead of native scroll timelines.
-const scrollMotion = CSS.supports('animation-timeline:view()') &&
-  CSS.supports('animation-range:cover 0% cover 20%');
-if (!scrollMotion && 'IntersectionObserver' in window) {
-  const reveal = new IntersectionObserver(entries => {
-    let i = 0;
+syncMotion();
+
+// Start a full timed entrance even when a fast swipe skips the viewport edge.
+if ('IntersectionObserver' in window && Element.prototype.animate) {
+  const items = $$('.row b,#work .head,article,#work details,.split>div:first-child,#engineering>div:last-child,#services li,#process,.contact-inner');
+  const ready = new WeakSet();
+  function stage(item) {
+    ready.add(item);
+    item.classList.toggle('waiting', scrollEnabled());
+  }
+  function show(item, order) {
+    ready.delete(item);
+    item.classList.remove('waiting');
+    if (!scrollEnabled() || item.matches(':focus-within')) return;
+    const card = item.matches('article,.contact-inner');
+    const distance = card ? 96 : 48;
+    const animation = item.animate([
+      {opacity:0, transform:'translateY(' + distance + 'px) scale(' + (card ? .89 : .96) + ')'},
+      {opacity:1, transform:'translateY(0) scale(1)'}
+    ], {
+      duration:card ? 900 : 700, delay:Math.min(order, 2) * 135,
+      easing:'cubic-bezier(.2,.68,.25,1)', fill:'backwards'
+    });
+    running.set(item, animation);
+    animation.onfinish = () => {
+      running.delete(item);
+      if (item.getBoundingClientRect().top >= innerHeight) stage(item);
+    };
+  }
+  const observer = new IntersectionObserver(entries => {
+    let order = 0;
     for (const entry of entries) {
-      if (!entry.isIntersecting) {
-        if (entry.boundingClientRect.top >= innerHeight) entry.target.classList.remove('enter');
-        continue;
+      const item = entry.target;
+      if (running.has(item)) continue;
+      const top = entry.boundingClientRect.top;
+      if (top >= innerHeight) stage(item);
+      else if (ready.has(item) && (entry.intersectionRatio >= .1 || top < 0)) {
+        if (entry.isIntersecting) show(item, order++);
+        else {
+          ready.delete(item);
+          item.classList.remove('waiting');
+        }
       }
-      if (!animated()) continue;
-      entry.target.style.setProperty('--delay', (i++ % 3) * 75 + 'ms');
-      entry.target.classList.add('enter');
     }
-  }, {threshold: .05});
-  for (const el of $$('.row b,#work .head,article,#work details,.split>div:first-child,#engineering>div:last-child,#services li,#process,.contact-inner')) reveal.observe(el);
+  }, {threshold:[0,.1]});
+  for (const item of items) {
+    observer.observe(item);
+    item.addEventListener('focusin', () => {
+      running.get(item)?.cancel();
+      running.delete(item);
+      ready.delete(item);
+      item.classList.remove('waiting');
+    });
+  }
 }
