@@ -1,4 +1,5 @@
 """Run from repository root with Chrome and Python Playwright installed."""
+from urllib.parse import urlsplit
 import json
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -38,7 +39,7 @@ with sync_playwright() as app:
             if url.startswith('#'):
                 assert page.locator(url).count() == 1, url
             elif not url.startswith(('https:', 'mailto:', 'data:')):
-                assert (root / url).is_file(), url
+                assert (root / urlsplit(url).path).is_file(), url
         for width in (320,390,768,820,1024,1440):
             page.set_viewport_size({'width':width,'height':900})
             page.evaluate('window.scrollTo(0, 0)')
@@ -82,7 +83,9 @@ with sync_playwright() as app:
     page.emulate_media(reduced_motion='no-preference')
     page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     page.wait_for_function("document.querySelector('.pearl').getAnimations().length > 0")
+    assert page.locator('h1 em').evaluate('e=>getComputedStyle(e).animationName') == 'spectrum'
     page.click('#motion')
+    assert page.locator('h1 em').evaluate('e=>e.getAnimations().length') == 0
     assert page.locator('.pearl').evaluate('e=>e.getAnimations().length') == 0
     page.reload()
     assert page.locator('#motion').get_attribute('aria-pressed') == 'true'
