@@ -246,7 +246,35 @@ dialog div{max-height:55vh;overflow:auto}
 .intro h2{animation-delay:.16s}
 .intro p{animation-delay:.23s}
 .intro .buttons{animation-delay:.29s}
-.enter{animation:arrive .65s var(--delay,0s) backwards}
+/* Scroll progress controls the reveal. Keep the resting layout visible without motion. */
+@keyframes rise{
+ from{opacity:.16;translate:0 clamp(26px,5vh,52px);scale:.975}
+ to{opacity:1;translate:0 0;scale:1}
+}
+@keyframes reading{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes depth{to{translate:0 12%}}
+.enter:not(:focus-within){animation:rise .62s cubic-bezier(.22,.8,.24,1) var(--delay,0s) backwards}
+@media screen and (prefers-reduced-motion:no-preference){
+ @supports (animation-timeline:view()) and (animation-range:cover 0% cover 20%){
+  :root:not(.paused) header:after{
+   content:"";position:absolute;inset:auto 0 -1px;height:3px;pointer-events:none;
+   background:var(--gradient);transform-origin:left;
+   animation:reading linear both;animation-timeline:scroll(root block)
+  }
+  :root:not(.paused) .aurora{
+   animation:depth linear both;animation-timeline:view();animation-range:exit 0% exit 100%
+  }
+  :root:not(.paused) :is(.row b,#work .head,article,#work details,.split>div:first-child,#engineering>div:last-child,#services li,#process,.contact-inner):not(:focus-within){
+   animation:rise linear both;animation-timeline:view();
+   animation-range:cover 0% cover min(19%,185px)
+  }
+  :root:not(.paused) .contact-inner:not(:focus-within){animation-range:entry 0% entry 55%}
+  @media(min-width:1001px){
+   :root:not(.paused) #workGrid article:nth-child(3n+2):not(:focus-within){animation-range-end:cover min(22%,210px)}
+   :root:not(.paused) #workGrid article:nth-child(3n):not(:focus-within){animation-range-end:cover min(25%,235px)}
+  }
+ }
+}
 .paused *,.paused *:before,.paused *:after{animation:none!important;transition:none!important}
 .paused{scroll-behavior:auto}
 @media(prefers-reduced-motion:reduce){
