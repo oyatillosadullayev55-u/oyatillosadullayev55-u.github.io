@@ -25,8 +25,8 @@ Flutter, backend va Telegram loyihalari. Sayt GitHub Pages uchun tayyor statik H
 - **Tilni almashtirganda** joriy bo‘lim havolasi saqlanadi. Yorug‘ yoki tungi rejim tanlovi brauzer xotirasida qoladi.
 - **OsonGo galereyasi** uchta haqiqiy ilova ekranini ko‘rsatadi. Chapga yoki o‘ngga suring, strelka tugmalarini bosing yoki galereya tugmasiga fokus berib, klaviaturadan ← va → ishlating.
 - **Interaktiv kartalar** ustiga kursorni olib boring yoki Tab bilan tanlang. Valyuta grafigi chiziladi, AI Sales Agent xabarlari ketma-ket chiqadi va musiqa pleyeri plastinkasi aylanadi.
-- **Sahifani aylantirganda** bo‘limlar va kartalar pastdan ko‘tariladi. Zamonaviy brauzerlarda harakat aylantirish tezligiga moslashadi va yuqori chiziq o‘qish jarayonini ko‘rsatadi. Boshqa brauzerlarda qisqa kirish animatsiyasi ishlaydi.
-- **Animatsiya** uchun yuqoridagi pauza tugmasidan foydalaning. Brauzer tanlovni eslab qoladi. Qurilmada harakatni kamaytirish rejimi faol bo‘lsa, fon, kursor va kartalar animatsiyalari o‘chadi.
+- **Pastga aylantirganda** kartalar 0,9 soniyada 96 piksel yuqoriga ko‘tarilib, asl o‘lchamiga qaytadi. Birga ko‘ringan kartalar 135 millisoniya oraliq bilan chiqadi. Yuqoriga qaytib, yana pastga tushganda effekt takrorlanadi.
+- **Animatsiya** uchun yuqoridagi pauza yoki ijro tugmasidan foydalaning. Qurilmada harakatni kamaytirish yoqilgan bo‘lsa, ▶ tugmasi faqat joriy sahifada aylantirish effektini yoqadi.
 
 ## Tahrirlash
 
