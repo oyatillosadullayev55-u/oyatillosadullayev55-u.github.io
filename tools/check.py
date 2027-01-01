@@ -45,6 +45,10 @@ with sync_playwright() as app:
             page.screenshot(path=f'previews/{code}-{width}.png',full_page=True)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (code, width)
             assert page.locator('figure img').evaluate('e=>e.naturalWidth>0')
+            page.click('#next')
+            assert page.locator('.front img').get_attribute('src') == 'assets/restaurants.png'
+            page.click('#prev')
+            assert page.locator('.front img').get_attribute('src') == 'assets/osongo.png'
             page.click('#find')
             page.wait_for_selector('dialog[open]')
             page.click('dialog button')
@@ -74,6 +78,22 @@ with sync_playwright() as app:
         print(code, 'passed')
     page.select_option('#language', 'en.html')
     page.wait_for_url('**/en.html*')
+    page.emulate_media(reduced_motion='no-preference')
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+    page.wait_for_function("document.querySelector('.pearl').getAnimations().length > 0")
+    page.click('#motion')
+    assert page.locator('.pearl').evaluate('e=>e.getAnimations().length') == 0
+    page.reload()
+    assert page.locator('#motion').get_attribute('aria-pressed') == 'true'
+    page.click('#motion')
+    scene = page.locator('.scene').bounding_box()
+    x = scene['x'] + scene['width'] / 2
+    y = scene['y'] + scene['height'] / 2
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x - 100, y, steps=6)
+    page.mouse.up()
+    assert page.locator('.front img').get_attribute('src') == 'assets/restaurants.png'
     assert not errors, errors
     browser.close()
 server.shutdown()

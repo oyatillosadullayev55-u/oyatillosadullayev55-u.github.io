@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uz" data-theme="light">
+<html lang="uz" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -12,9 +12,9 @@
 <link rel="canonical" href="https://oyatillosadullayev55-u.github.io/">
 <link rel="alternate" hreflang="uz" href="https://oyatillosadullayev55-u.github.io/"><link rel="alternate" hreflang="en" href="https://oyatillosadullayev55-u.github.io/en.html"><link rel="alternate" hreflang="ru" href="https://oyatillosadullayev55-u.github.io/ru.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%233747ef'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='4' d='M14 10 5 20l9 10M26 10l9 10-9 10M23 6l-6 28'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/oyatillo.webp" as="image">
+<link rel="preload" href="assets/osongo.png" as="image">
 <link rel="stylesheet" href="portfolio.css">
-<script>try{if(localStorage.theme==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script>try{if(localStorage.theme==='light')document.documentElement.dataset.theme='light'}catch{}</script>
 <script defer src="portfolio.js"></script>
   <script type="application/ld+json">
   {
@@ -29,6 +29,7 @@
     "sameAs": ["https://github.com/oyatillosadullayev55-u", "https://t.me/Oyatillo_4349"]
   }
   </script>
+<script>try{if(localStorage.pauseMotion==='1')document.documentElement.classList.add('paused')}catch{}</script>
 </head>
 <body>
 <a class="skip" href="#main">Asosiy qism</a>
@@ -41,6 +42,7 @@
 <a href="#contact">Aloqa</a>
 </nav>
 <div class="tools">
+<button id="motion" aria-pressed="false" aria-label="Animatsiyalarni to‘xtatish"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M6 3 21 12 6 21Z"/></svg></button>
 <select id="language" aria-label="Til"><option value="index.html" lang="uz" selected>UZ</option><option value="en.html" lang="en">EN</option><option value="ru.html" lang="ru">RU</option></select>
 <button id="find" aria-label="Qidiruv" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
 <button id="theme" aria-label="Rang rejimi"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 14A9 9 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></svg><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
@@ -48,27 +50,37 @@
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menyu">☰</button>
 </div></div></header>
 <main id="main">
+<div class="stage">
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="hero wrap">
 <div class="intro">
 <div class="status"><i></i>Yangi loyihalar uchun ochiqman</div>
-<h1>Oyatillo<br><em>Sa’dullayev<svg viewBox="0 0 330 26" aria-hidden="true"><path d="M3 21Q132 -6 321 10Q188 6 109 22" stroke="currentColor" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
+<h1>Oyatillo<br><em>Sa’dullayev</em></h1>
 <h2>Flutter va backend dasturchi</h2>
-<p>Farg‘onalik junior dasturchiman. Flutter’da mobil ilovalar, Python’da API va Telegram botlar yarataman.</p>
+<p>Flutter’da mobil ilovalar, Python’da esa ularga API va Telegram botlar yarataman.</p>
 <div class="buttons">
 <a class="primary" href="#work">Loyihalarim <span>↓</span></a>
 <a class="secondary" download href="assets/Oyatillo-CV.pdf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>CV yuklash</a>
 </div>
 </div>
-<figure><div class="frame">
-<img src="assets/oyatillo.webp" alt="Oyatillo Sa’dullayev" width="720" height="1280" fetchpriority="high">
-</div><figcaption><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>Farg‘ona, UZ <time id="clock">UTC+5</time></figcaption>
-<a class="stamp" href="#contact" aria-label="Aloqa">
-<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="orbit" d="M60,60m-43,0a43,43 0 1,1 86,0a43,43 0 1,1 -86,0"/></defs>
-<text><textPath href="#orbit" textLength="269">FLUTTER • BACKEND • TELEGRAM • </textPath></text></svg>
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 35 35 5M8 5h27v27" stroke="currentColor" stroke-width="3" fill="none"/></svg>
-</a>
-</figure>
+<figure class="showcase" aria-label="OsonGo ilovasi ekranlari">
+<div class="scene">
+<div class="ring" aria-hidden="true"></div>
+<div class="rig">
+<div class="device front"><img src="assets/osongo.png" width="585" height="1266" alt="Bosh sahifa" fetchpriority="high"></div>
+<div class="device right" aria-hidden="true"><img src="assets/restaurants.png" width="585" height="1266" alt="Restoranlar"></div>
+<div class="device left" aria-hidden="true"><img src="assets/shops.png" width="585" height="1266" alt="Do‘konlar"></div>
 </div>
+<div class="crystal" aria-hidden="true"><svg viewBox="0 0 44 54"><path fill="#9bf3ff" d="M27 1h16L8 36l-8-8zM27 20h16L18 45l-8-8z"/><path fill="#2b8eff" d="m10 37 8-8 24 24H26z"/><path fill="#0a56db" d="m10 37 8-8 8 8-8 8z"/></svg></div>
+<i class="pearl" aria-hidden="true"></i>
+</div>
+<figcaption>
+<button id="prev" aria-label="Oldingi ekran">←</button>
+<span aria-live="polite" aria-atomic="true">OsonGo <b id="slide">01 / 03</b></span>
+<button id="next" aria-label="Keyingi ekran">→</button>
+</figcaption>
+</figure>
+</div></div>
 <div class="rail" id="stack"><div class="wrap row"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21 1H13L2 12l4 4ZM21 11h-8l-6 6 6 6h8l-6-6Z"/></svg>Flutter</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M1 7 8 1h10l5 6v12l-4 4H8l-7-7ZM3 7l15 14h3L7 5Z"/></svg>Dart</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1C5 1 6 4 6 7h6v1H4C0 8 0 17 4 17h1v-3q0-3 4-3h6q3 0 3-3V5q0-4-6-4ZM9 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 23q6 0 6-5v-1h-6v-1h8c5 0 5-9 0-9h-1v3q0 3-4 3H9q-3 0-3 3v3q0 4 6 4Zm3-2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"/></svg>Python</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 1 0 0-22ZM14 3 6 14h5l-1 7 8-12h-5Z"/></svg>FastAPI</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M13 1 2 14h10l-1 9L22 10H12Z"/></svg>Supabase</b><b><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 18 6 1l4 8 3-6 3 7 4-4 1 13-9 5-8-5 12-9Z"/></svg>Firebase</b></div></div>
 <section id="work" class="wrap">
 <div class="head"><h2>Tanlangan loyihalar<sup>09</sup></h2>
@@ -126,7 +138,9 @@
 <details><summary>Yana loyihalar</summary><div class="links"><a href="https://github.com/oyatillosadullayev55-u/fodball-apk">Football Legends ↗</a><a href="https://github.com/oyatillosadullayev55-u/ilon-o-yini">Snake Neon Ultimate ↗</a><a href="https://github.com/oyatillosadullayev55-u/chat">Chat ↗</a><a href="https://github.com/oyatillosadullayev55-u/jarvis-ai">J.A.R.V.I.S. ↗</a><a href="https://github.com/oyatillosadullayev55-u/ecommerce_app">E-commerce ↗</a><a href="https://github.com/oyatillosadullayev55-u/Steps">Steps ↗</a><a href="https://github.com/oyatillosadullayev55-u/Qahramon-Sarguzashti">Qahramon Sarguzashti ↗</a><a href="https://github.com/oyatillosadullayev55-u/ustoz_ai_bot">UstozAI ↗</a><a href="https://github.com/oyatillosadullayev55-u/Kamkulator">Kamkulator ↗</a></div></details>
 </section>
 <section class="wrap split" id="engineering">
-<h2>Men haqimda</h2>
+<div class="about"><h2>Men haqimda</h2>
+<div class="identity"><img src="assets/oyatillo.webp" width="72" height="72" alt="Oyatillo Sa’dullayev" loading="lazy">
+<div><b>Oyatillo Sa’dullayev</b><br>Farg‘ona · <time id="clock">UTC+5</time></div></div></div>
 <div><p>Junior dasturchi sifatida jamoada ishlash yoki amaliyot o‘tash imkoniyatini izlayapman. Ish jarayonida Claude Code kabi AI vositalaridan foydalanaman.</p>
 <p>Valyuta Kursida internet uzilganda ham oxirgi kurslar ko‘rinadi. AI Sales Agentda esa turli botlarning bir xil raqamli xabarlari alohida qayta ishlanadi.</p>
 <a class="accent" href="https://github.com/oyatillosadullayev55-u">GitHub ↗</a>
