@@ -162,3 +162,80 @@ if ('IntersectionObserver' in window) {
   }, {rootMargin: '180px'});
   for (const el of $$('#recent,[data-release]')) observer.observe(el);
 }
+
+// Manual carousel. The reading position never changes on a timer.
+const scene = $('.scene');
+const screens = $$('.device');
+const motion = $('#motion');
+const root = document.documentElement;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let current = 0;
+function selectScreen(delta) {
+  current = (current + delta + screens.length) % screens.length;
+  screens.forEach((screen, i) => {
+    const position = (i - current + screens.length) % screens.length;
+    screen.className = 'device ' + ['front','right','left'][position];
+    screen.setAttribute('aria-hidden', String(position !== 0));
+  });
+  $('#slide').textContent = '0' + (current + 1) + ' / 03';
+  $('#slide').setAttribute('aria-label', screens[current].querySelector('img').alt);
+}
+$('#prev').onclick = () => selectScreen(-1);
+$('#next').onclick = () => selectScreen(1);
+$('.showcase').addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') selectScreen(-1);
+  if (event.key === 'ArrowRight') selectScreen(1);
+});
+let origin;
+scene.onpointerdown = event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  origin = {x:event.clientX, y:event.clientY, target:event.target.closest('.device')};
+  scene.setPointerCapture(event.pointerId);
+};
+scene.onpointerup = event => {
+  if (!origin || !event.isPrimary) return;
+  const dx = event.clientX - origin.x;
+  const dy = event.clientY - origin.y;
+  if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy)) selectScreen(dx < 0 ? 1 : -1);
+  else if (Math.hypot(dx,dy) < 9 && origin.target) {
+    selectScreen(origin.target.classList.contains('left') ? -1 : 1);
+  }
+  origin = null;
+};
+scene.onpointercancel = () => { origin = null; };
+scene.ondragstart = () => false;
+function animated() {
+  return !reduced.matches && !root.classList.contains('paused');
+}
+function resetTilt() {
+  scene.style.removeProperty('--tilt');
+  scene.style.removeProperty('--yaw');
+}
+scene.onpointermove = event => {
+  if (!animated() || event.pointerType !== 'mouse') return;
+  const rect = scene.getBoundingClientRect();
+  scene.style.setProperty('--yaw', ((event.clientX - rect.left) / rect.width - .5) * 15 + 'deg');
+  scene.style.setProperty('--tilt', (.5 - (event.clientY - rect.top) / rect.height) * 12 + 'deg');
+};
+scene.onpointerleave = resetTilt;
+reduced.addEventListener('change', resetTilt);
+motion.setAttribute('aria-pressed', String(root.classList.contains('paused')));
+motion.onclick = () => {
+  const paused = root.classList.toggle('paused');
+  motion.setAttribute('aria-pressed', String(paused));
+  resetTilt();
+  try { localStorage.pauseMotion = paused ? '1' : '0'; } catch {}
+};
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    let i = 0;
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      reveal.unobserve(entry.target);
+      if (!animated()) continue;
+      entry.target.style.setProperty('--delay', (i++ % 3) * 75 + 'ms');
+      entry.target.classList.add('enter');
+    }
+  }, {threshold: .05});
+  for (const el of $$('article,.split,.contact-inner')) reveal.observe(el);
+}
