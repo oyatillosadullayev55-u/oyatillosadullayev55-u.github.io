@@ -169,8 +169,19 @@ const screens = $$('.device');
 const motion = $('#motion');
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+// Stop the one-time fan-out before any manual slide change.
+function finishOpening() {
+  scene.classList.remove('opening');
+}
+if (animated()) {
+  scene.classList.add('opening');
+  scene.addEventListener('animationend', event => {
+    if (event.animationName === 'unfold') finishOpening();
+  });
+}
 let current = 0;
 function selectScreen(delta) {
+  finishOpening();
   current = (current + delta + screens.length) % screens.length;
   screens.forEach((screen, i) => {
     const position = (i - current + screens.length) % screens.length;
@@ -208,6 +219,7 @@ function animated() {
   return !reduced.matches && !root.classList.contains('paused');
 }
 function resetTilt() {
+  finishOpening();
   scene.style.removeProperty('--tilt');
   scene.style.removeProperty('--yaw');
 }
