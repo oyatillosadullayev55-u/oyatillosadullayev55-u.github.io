@@ -32,7 +32,7 @@ MORE = {'fodball-apk':'Football Legends', 'ilon-o-yini':'Snake Neon Ultimate', '
         'jarvis-ai':'J.A.R.V.I.S.', 'ecommerce_app':'E-commerce', 'Steps':'Steps',
         'Qahramon-Sarguzashti':'Qahramon Sarguzashti', 'ustoz_ai_bot':'UstozAI','Kamkulator':'Kamkulator'}
 VISUALS = [
-    '<a class="screen" href="assets/osongo.png" aria-label="OsonGo · PNG"><img loading="lazy" width="585" height="1266" src="assets/osongo.png" alt="OsonGo"></a>',
+    '<a class="screen" href="assets/osongo.png" aria-label="OsonGo · PNG"><img loading="lazy" width="585" height="1266" src="assets/osongo.png" alt="OsonGo"></a><img class="side-preview" src="assets/restaurants.png" alt=""><img class="side-preview" src="assets/shops.png" alt="">',
     '<div class="bubble">Salom! Olma bormi?</div><div class="bubble reply">Ha, qancha kerak?</div><div class="bubble">2 kg, iltimos.</div>',
     '<div class="chart">USD / UZS <svg viewBox="0 0 220 65" aria-hidden="true"><path d="M0 55 18 48 32 52 53 25 67 31 90 20 110 41 137 29 158 32 169 14 193 18 220 3" fill="none" stroke="currentColor" stroke-width="4"/></svg></div>',
     '<div class="panel attendance"><b>EduCenter</b><hr>IELTS · A1 <span>✓　✓　–　✓</span><br>Python <span>✓　–　✓　✓</span></div>',
@@ -65,9 +65,10 @@ def render(lang):
             visual = visual.replace('Salom! Olma bormi?', tr('Salom! Olma bormi?|Do you have apples?|Яблоки есть?'))
             visual = visual.replace('Ha, qancha kerak?', tr('Ha, qancha kerak?|Yes, how many?|Да, сколько нужно?'))
             visual = visual.replace('2 kg, iltimos.', tr('2 kg, iltimos.|2 kg, please.|2 кг, пожалуйста.'))
+        tags = ''.join(f'<span>{escape(tag.strip())}</span>' for tag in stack.split('·'))
         cards.append(f'''<article data-category="{category}"{apk}>
           <div class="art art{n}"><div class="design" {'' if n == 0 else 'aria-hidden="true"'}>{visual}</div></div>
-          <div class="body"><small>{stack}</small>
+          <div class="body"><small>{tags}</small>
           <h3><a href="{GIT}{repo}">{title} <span>↗</span></a></h3>
           <p>{tr(desc)}</p></div></article>''')
     prices = ''.join(f'<li><b>{tr(name)}</b><span>{tr(days)}</span><strong>{price} UZS</strong></li>'

@@ -30,6 +30,8 @@ Flutter, backend va Telegram loyihalari. Sayt GitHub Pages uchun tayyor statik H
 
 ## Tahrirlash
 
+Bosh sahifa va aloqa bo‘limidagi to‘lqin assets/current.svg faylida. Galereya bir vaqtda bitta haqiqiy ilova ekranini ko‘rsatadi. Uning yonidagi kichik xarita bezak uchun chizilgan.
+
 - [Sahifa shabloni](tools/page.html) ichida tarjimalar UZ, EN va RU tartibida vertikal chiziq bilan ajratilgan.
 - [Generator](tools/render.py) ichida loyihalar, teglar, xizmat narxlari va kartalar bor. Yangi loyiha uchun PROJECTS va VISUALS ni birga yangilang.
 - Dizayn [portfolio.css](portfolio.css) va interaktiv funksiyalar [portfolio.js](portfolio.js) ichida. Maxfiylik sahifasi eski styles.css va script.js dan foydalanadi.
