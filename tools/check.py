@@ -44,7 +44,8 @@ with sync_playwright() as app:
             page.evaluate('window.scrollTo(0, 0)')
             page.screenshot(path=f'previews/{code}-{width}.png',full_page=True)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (code, width)
-            assert page.locator('figure img').evaluate('e=>e.naturalWidth>0')
+            assert page.locator('.device img').count() == 3
+            assert page.locator('.device img').evaluate_all('els=>els.every(e=>e.naturalWidth>0)')
             page.click('#next')
             assert page.locator('.front img').get_attribute('src') == 'assets/restaurants.png'
             page.click('#prev')

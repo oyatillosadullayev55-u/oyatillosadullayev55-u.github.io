@@ -78,7 +78,7 @@ p{font-size:17px;line-height:1.65;color:var(--soft)}
 .rig{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--tilt,0deg)) rotateY(var(--yaw,0deg));transition:transform .4s ease-out}
 .device{width:38%;position:absolute;left:31%;top:3%;padding:1.15%;border-radius:18% / 9%;background:#14121f;box-shadow:0 0 0 1px #d2cfff,2px 3px 0 3px #666675,4px 4px 0 3px #171325,0 34px 48px #08031588;transition:transform .72s cubic-bezier(.22,.8,.2,1),filter .6s}
 .device img{display:block;width:100%;height:auto;border-radius:16% / 8%;pointer-events:none}
-.front{transform:translateZ(45px) rotateZ(-6deg)}
+.front{transform:translateZ(20px) rotateZ(-6deg)}
 .left{transform:translate3d(-80%,1%,-145px) rotateY(26deg) rotateZ(-16deg);filter:brightness(.83)}
 .right{transform:translate3d(80%,-1%,-145px) rotateY(-26deg) rotateZ(16deg);filter:brightness(.93)}
 .ring{position:absolute;inset:22% -10%;border-radius:50%;transform:rotate(-30deg);background:linear-gradient(176deg,#ffb2ed,#824aff 45%,#271d88 63%,#5df2ff);box-shadow:inset -5px 5px 9px #fff9;mask:radial-gradient(ellipse closest-side,#0000 90%,black 91%);opacity:.9}
@@ -202,7 +202,7 @@ dialog div{max-height:55vh;overflow:auto}
  .intro{text-align:center}
  .hero p{margin-inline:auto}
  .buttons{justify-content:center}
- .aurora{top:31%}
+ .aurora{top:22%;mask-image:linear-gradient(transparent,#000 32%)}
  .aurora i{width:100%}
  #contact{text-align:center}
  #contact .links{justify-content:center}

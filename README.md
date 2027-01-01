@@ -23,13 +23,15 @@ Flutter, backend va Telegram loyihalari. Sayt GitHub Pages uchun tayyor statik H
 - **Qidiruv** uchun `Ctrl+K` yoki `⌘K` bosing. `Enter` birinchi natijani ochadi, `Esc` oynani yopadi.
 - **Loyiha filtrlari** orqali mobil, backend yoki veb ishlarni ajrating. Barcha kartalarni qaytarish uchun “Barchasi”ni tanlang.
 - **Tilni almashtirganda** joriy bo‘lim havolasi saqlanadi. Yorug‘ yoki tungi rejim tanlovi brauzer xotirasida qoladi.
+- **OsonGo galereyasi** uchta haqiqiy ilova ekranini ko‘rsatadi. Chapga yoki o‘ngga suring, strelka tugmalarini bosing yoki galereya tugmasiga fokus berib, klaviaturadan ← va → ishlating.
+- **Animatsiya** uchun yuqoridagi pauza tugmasidan foydalaning. Brauzer tanlovni eslab qoladi. Qurilmada harakatni kamaytirish rejimi faol bo‘lsa, fon, kursor va kartalar animatsiyalari o‘chadi.
 
 ## Tahrirlash
 
 - [Sahifa shabloni](tools/page.html) ichida tarjimalar UZ, EN va RU tartibida vertikal chiziq bilan ajratilgan.
 - [Generator](tools/render.py) ichida loyihalar, teglar, xizmat narxlari va kartalar bor. Yangi loyiha uchun PROJECTS va VISUALS ni birga yangilang.
 - Dizayn [portfolio.css](portfolio.css) va interaktiv funksiyalar [portfolio.js](portfolio.js) ichida. Maxfiylik sahifasi eski styles.css va script.js dan foydalanadi.
-- Portret mavjud assets/oyatillo.webp faylidan olingan. [OsonGo surati](https://github.com/oyatillosadullayev55-u/FoodGO/blob/109f3d56173210f40e166bf9c58d24c87e500a32/docs/screenshots/customer_home.png) haqiqiy ilovadan. Boshqa kartalar illyustratsiya. CV matnining manbasi tools/cv.html, tarqatiladigan fayl assets/Oyatillo-CV.pdf.
+- Portret mavjud assets/oyatillo.webp faylidan olingan. [OsonGo surati](https://github.com/oyatillosadullayev55-u/FoodGO/blob/109f3d56173210f40e166bf9c58d24c87e500a32/docs/screenshots/customer_home.png) va [restoranlar hamda do‘konlar ekranlari](https://github.com/oyatillosadullayev55-u/FoodGO/tree/109f3d56173210f40e166bf9c58d24c87e500a32/docs/screenshots) haqiqiy ilovadan. Boshqa kartalar illyustratsiya. CV matnining manbasi tools/cv.html, tarqatiladigan fayl assets/Oyatillo-CV.pdf.
 
 ## Mahalliy ishga tushirish
 
